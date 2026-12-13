@@ -307,5 +307,5 @@ setTimeout(timeEggs,3500);
 route();
 window.addEventListener('resize',()=>{if(current==='map'&&globe)globe.resize();if(current==='home'){tileArt();if(mini)mini.resize()}});
 setInterval(()=>{if(current==='home'&&mini){homeTick();mini.f=prog();mini.draw(1)}},1000);
-window.YA={track,flush,egg,prog,left,CAPTAIN_RECORD,LS,current:()=>current,queue:()=>queue};
+window.YA={track,flush,egg,prog,left,CAPTAIN_RECORD,LS,current:()=>current,queue:()=>queue,hits:()=>globe?globe.hits:null};
 })();
