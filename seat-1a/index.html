@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuval Air · מושב 1A</title>
+<meta name="description" content="המסך במושב שלך נדלק. מחלקה ראשונה, טיסה YA 1312.">
+<meta name="theme-color" content="#05070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yuval Air">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yuval Air">
+<meta property="og:title" content="Yuval Air · מושב 1A">
+<meta property="og:description" content="המסך במושב שלך נדלק. מחלקה ראשונה, טיסה YA 1312.">
+<meta property="og:url" content="https://yuvalsatat.github.io/yuval-air/seat-1a/">
+<meta property="og:image" content="https://yuvalsatat.github.io/yuval-air/seat-1a/og-1a-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מסך הבידור במושב 1A של Yuval Air">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div id="bezel">
+<div id="screen">
+
+  <!-- power on -->
+  <div id="boot" aria-live="polite">
+    <div class="b-line"></div>
+    <div class="b-logo"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M2.5 13.5l19-8-5 11-3.6-3.3-3.4 4.1.2-5.7-7.2 1.9z"/></svg></i><span class="en">YUVAL AIR</span></div>
+    <div class="b-sub en">In-flight entertainment · Seat 1A</div>
+    <div class="b-hello">ברוכה הבאה למחלקה ראשונה, ג׳סיקה</div>
+    <div class="b-meta"><span class="en">YA 1312</span><span>·</span><span>מושב <b class="en">1A</b></span><span>·</span><span class="en">J3SS1C</span></div>
+    <button class="b-go" id="bootGo" type="button">הפעלת המסך</button>
+    <div class="b-load" id="bootLoad">מחמם את המסך...</div>
+  </div>
+
+  <header id="top">
+    <button class="logo" id="logo" type="button" aria-label="Yuval Air"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M2.5 13.5l19-8-5 11-3.6-3.3-3.4 4.1.2-5.7-7.2 1.9z"/></svg></i><span class="en">YUVAL AIR</span></button>
+    <div class="tfl"><span class="en fno">YA 1312</span><span class="sep fno"></span><span class="en">TLV</span><svg viewBox="0 0 24 24" class="tpl"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(-90 12 12)"/></svg><span class="en">SEA</span></div>
+    <div class="tr">
+      <button id="eggs" class="eggs" type="button" aria-label="הפתעות שנמצאו"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c3.6 0 7 6.2 7 11a7 7 0 0 1-14 0c0-4.8 3.4-11 7-11z"/></svg><span id="eggN" class="en">0/12</span></button>
+      <button id="mute" class="mute" type="button" aria-label="צליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+    </div>
+  </header>
+
+  <div id="announce" role="status"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span id="annTxt"></span></div>
+  <div id="cabinLight"></div>
+
+  <main id="views">
+
+    <!-- HOME -->
+    <section class="view" data-v="home">
+      <div class="hello">
+        <div class="av film" id="homeAv"></div>
+        <div><div class="h1" id="greet">ערב טוב, ג׳סיקה</div><div class="h2">מחלקה ראשונה · מושב <b class="en">1A</b> · הזמנה <b class="en">J3SS1C</b></div></div>
+      </div>
+      <a class="tile mapTile" href="#/map">
+        <canvas id="miniGlobe"></canvas>
+        <div class="mt-top"><span class="pill live"><i></i>LIVE</span><span class="mt-t">מפת טיסה</span></div>
+        <div class="mt-bot">
+          <div><span class="lab">זמן עד הנחיתה</span><b class="en" id="hmLeft">--</b></div>
+          <div><span class="lab">נותרו</span><b class="en" id="hmKm">--</b></div>
+        </div>
+      </a>
+      <div class="grid">
+        <a class="tile t-menu" href="#/menu"><div class="tart" id="artMenu"></div><div class="tt">תפריט ארוחות</div><div class="ts">מחלקה ראשונה · ג׳אנק אמריקאי</div></a>
+        <a class="tile t-movies" href="#/movies"><div class="tart" id="artMovies"></div><div class="tt">סרטים וסדרות</div><div class="ts">פרק אחד נעול. בכוונה.</div></a>
+        <a class="tile t-game" href="#/donuts"><canvas class="tcv" id="artDonut"></canvas><div class="tt">דונאטס בלי להתנצל</div><div class="ts">משחק · 60 שניות</div></a>
+        <a class="tile t-gym" href="#/gym"><canvas class="tcv" id="artGym"></canvas><div class="tt">חדר הכושר של יובל</div><div class="ts">אימון של החיים</div></a>
+        <a class="tile t-seat" href="#/seat"><div class="tart" id="artSeat"></div><div class="tt">התאמת מושב</div><div class="ts">שכיבה, רגליים, תאורה</div></a>
+        <button class="tile t-call" type="button" data-call><div class="tart" id="artCall"></div><div class="tt">קריאה לדייל</div><div class="ts">הדייל זמין גם מסיאטל</div></button>
+        <a class="tile t-msg wide" href="#/msg"><div class="tart msgIcon" id="artMsg"></div><div><div class="tt">הודעה לקברניט</div><div class="ts">הקברניט קורא הכל. גם בטיסה.</div></div></a>
+      </div>
+      <button class="foot en" id="build" type="button">build 1312 · deployed via git</button>
+    </section>
+
+    <!-- MAP -->
+    <section class="view" data-v="map">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>מפת טיסה</h2><span class="pill live"><i></i>LIVE</span></div>
+      <div class="globeWrap"><canvas id="globe"></canvas>
+        <div class="gbtn"><button type="button" id="gRoute" class="on">המסלול</button><button type="button" id="gPrev">טיסות קודמות</button></div>
+        <div class="ghint">גוררים כדי לסובב · נוגעים במטוס</div>
+      </div>
+      <div class="strip">
+        <div class="cell big"><span class="lab">זמן עד הנחיתה</span><b class="en" id="mLeft">--</b></div>
+        <div class="cell"><span class="lab">מרחק ליעד</span><b class="en" id="mKm">--</b></div>
+        <div class="cell"><span class="lab">מרחק שעבר</span><b class="en" id="mKmDone">--</b></div>
+        <div class="cell"><span class="lab">שעה בתל אביב</span><b class="en" id="mTlv">--</b></div>
+        <div class="cell"><span class="lab">שעה בסיאטל</span><b class="en" id="mSea">--</b></div>
+        <div class="cell"><span class="lab">גובה</span><b class="en" id="mAlt">38,000 ft</b></div>
+        <div class="cell"><span class="lab">מהירות קרקע</span><b class="en" id="mSpd">--</b><small>איטית בכוונה. שתספיקי לשחק.</small></div>
+        <div class="cell"><span class="lab">מזג אוויר בסיאטל</span><b id="mWx">--</b></div>
+        <div class="cell"><span class="lab">נחיתה</span><b><span class="en">20.1</span> · <span class="en">17:20</span></b><small>איסוף מהשדה: יובל</small></div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="view" data-v="menu">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>תפריט ארוחות</h2></div>
+      <div class="menuCard">
+        <div class="mc-head"><div class="mc-k en">YUVAL AIR · FIRST</div><div class="mc-t">תפריט ערב</div><div class="mc-s">טיסה <b class="en">YA 1312</b> · מוגש במושב <b class="en">1A</b></div></div>
+        <button class="chef" id="sufg" type="button">
+          <svg viewBox="0 0 64 64" class="sufgIcon"><ellipse cx="32" cy="40" rx="24" ry="15" fill="#c9843f"/><ellipse cx="32" cy="36" rx="23" ry="14" fill="#e2a55c"/><ellipse cx="32" cy="33" rx="18" ry="9" fill="#f6e9d8" opacity=".9"/><circle cx="32" cy="25" r="6" fill="#c41a35"/><circle cx="30" cy="23" r="2" fill="#ff6b7d"/></svg>
+          <div><div class="ch-k">מחמאת השף · על חשבון החברה</div><div class="ch-t">סופגניה מוברחת</div><div class="ch-d">הוברחה בבטחה לגובה <span class="en">38,000</span> רגל. ריבת תות, אבקת סוכר ואפס חרטות.</div></div>
+        </button>
+        <div id="courses"></div>
+        <button class="btn" id="order" type="button" disabled>הזמנה</button>
+        <p class="fine">הסופגניה לא עברה בידוק ביטחוני. לא שאלנו שאלות.<br>כל המנות מוגשות בלי ספירת קלוריות ובלי התנצלויות. כי אין על הג׳אנק האמריקאי.</p>
+      </div>
+    </section>
+
+    <!-- MOVIES -->
+    <section class="view" data-v="movies">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>סרטים וסדרות</h2></div>
+      <div class="hero film" id="bbHero">
+        <div class="hero-bg"></div><div class="grain"></div>
+        <div class="hero-in">
+          <div class="hk">סדרה · דרמה · <span class="en">2008</span></div>
+          <div class="ht">ברייקינג בד</div>
+          <div class="hs">עונה <span class="en">1</span> · פרק <span class="en">1</span></div>
+          <div class="hl"><button id="bbLock" class="lock" type="button" aria-label="נעול"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><div><b>זמין לצפייה רק בזוג</b><span>נפתח בנחיתה בעוד <b class="en" id="bbLeft">--</b></span></div></div>
+          <button class="btn play" id="bbPlay" type="button"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7z"/></svg>ניגון</button>
+        </div>
+      </div>
+      <div class="rowT">הסיפור שלנו · במיוחד בשבילך</div>
+      <div class="shelf" id="shelf1"></div>
+      <div class="rowT">בקרוב · עונה שלישית</div>
+      <div class="shelf" id="shelf2"></div>
+      <div class="next">
+        <label for="nextShow"><b>מה נראה אחרי ברייקינג בד?</b><span>הרשימה המשותפת שמורה לשניכם</span></label>
+        <div class="inrow"><input id="nextShow" maxlength="120" placeholder="שם של סדרה" autocomplete="off"><button class="btn sm" id="nextSend" type="button">הוספה</button></div>
+        <div class="ok" id="nextOk"></div>
+      </div>
+    </section>
+
+    <!-- DONUT GAME -->
+    <section class="view game" data-v="donuts">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>דונאטס בלי להתנצל</h2><button class="pbtn" id="dPause" type="button" aria-label="השהיה"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <div class="gwrap"><canvas id="dcv"></canvas><div class="gover" id="dOver"></div></div>
+    </section>
+
+    <!-- GYM -->
+    <section class="view game" data-v="gym">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>חדר הכושר של יובל</h2><button class="pbtn" id="gPause" type="button" aria-label="השהיה"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <div class="gwrap"><canvas id="gcv"></canvas><div class="gover" id="gOver"></div></div>
+    </section>
+
+    <!-- SEAT -->
+    <section class="view" data-v="seat">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>התאמת מושב</h2></div>
+      <div class="seatBox"><svg id="seatSvg" viewBox="0 0 360 260"></svg></div>
+      <div class="sliders">
+        <label><span>שכיבה</span><input type="range" id="sRec" min="0" max="100" value="20"></label>
+        <label><span>הדום רגליים</span><input type="range" id="sLeg" min="0" max="100" value="10"></label>
+        <label><span>תמיכה גבית</span><input type="range" id="sLum" min="0" max="100" value="40"></label>
+        <label><span>תאורת קריאה</span><input type="range" id="sLit" min="0" max="100" value="60"></label>
+      </div>
+      <p class="fine c">המושב מותאם לנוסעות עד <span class="en">220</span> ס״מ ולנוסעות שנכנסות למזוודות.</p>
+      <div class="panel hgt">
+        <label for="hIn"><b>גובה הנוסעת (בס״מ)</b></label>
+        <div class="inrow"><input id="hIn" type="number" inputmode="numeric" min="50" max="260" autocomplete="off"><button class="btn sm" id="hGo" type="button">התאמה</button></div>
+        <p class="err">המערכת איבדה את הנתון מהצ׳ק אין. אנו מתנצלים על התקלה.</p>
+        <div class="ok" id="hOk"></div>
+      </div>
+    </section>
+
+    <!-- MESSAGE -->
+    <section class="view" data-v="msg">
+      <div class="vh"><a class="back" href="#/">חזרה</a><h2>הודעה לקברניט</h2><span class="msgIcon hdr" id="msgIcon"></span></div>
+      <div class="thread" id="thread">
+        <div class="bub cap"><div class="who">הקברניט · תא הטייס</div>כאן הקברניט. אפשר לכתוב לי כל דבר, מבקשה לשיר ועד תלונה על הדייל. אני קורא הכל.</div>
+      </div>
+      <div class="compose">
+        <textarea id="msgIn" rows="3" maxlength="1000" placeholder="שלחי הודעה לקברניט"></textarea>
+        <button class="btn" id="msgSend" type="button">שליחה</button>
+      </div>
+      <p class="fine c">ההודעות מגיעות ישר לתא הטייס. רק לתא הטייס.</p>
+    </section>
+
+  </main>
+
+  <button id="callBtn" type="button" data-call aria-label="קריאה לדייל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="6.5" r="3"/><path d="M6 21v-3.5A4.5 4.5 0 0 1 10.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/></svg></button>
+
+  <div id="modal" aria-hidden="true"><div class="mback"></div><div class="mcard" id="mcard" role="dialog" aria-modal="true"></div></div>
+  <div id="fx"></div>
+</div>
+</div>
+<script src="sprites.js?v=1"></script>
+<script src="vendor/d3geo.js?v=1"></script>
+<script src="land.js?v=1"></script>
+<script src="globe.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="donut.js?v=1"></script>
+<script src="gym.js?v=1"></script>
+</body>
+</html>
