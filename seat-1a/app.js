@@ -11,7 +11,7 @@ const BOOKING_URL='https://calendar.google.com/calendar/appointments/schedules/A
 const DEPART=Date.UTC(2026,11,4,9,30);   // 4.12.2026 11:30 Israel (UA85 TLV)
 const ARRIVE=Date.UTC(2027,0,20,15,20);  // 20.1.2027 17:20 Israel (UA140 into TLV)
 const KM=10864;
-const CAPTAIN_RECORD=120;      // set after Yuval plays once
+const CAPTAIN_RECORD=153;      // set after Yuval plays once
 const FINAL_NOTE='';          // Yuval's own words for the golden card
 
 /* ================= storage ================= */
