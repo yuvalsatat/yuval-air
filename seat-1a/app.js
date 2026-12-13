@@ -6,7 +6,7 @@ const qs=(s,r)=>(r||document).querySelector(s);
 const qsa=(s,r)=>Array.from((r||document).querySelectorAll(s));
 
 /* ================= config ================= */
-const ENDPOINT='';            // Apps Script web app URL, set at deploy
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwpac5Sm7c9q7q6Rvu8dLHtVKTLeF95hqXlO-YGqVuKa4G5XVPpPsoqflNnrwuzp1Zi/exec';
 const BOOKING_URL='https://calendar.google.com/calendar/appointments/schedules/AcZssZ20guFQbLmlJgJGMYW8HTrWPeY8xY-aiEfDK_lkz-h9KOC6eDyecSu-KCoEtEzMygfsmQG64kRm';
 const DEPART=Date.UTC(2026,11,4,9,30);   // 4.12.2026 11:30 Israel (UA85 TLV)
 const ARRIVE=Date.UTC(2027,0,20,15,20);  // 20.1.2027 17:20 Israel (UA140 into TLV)
