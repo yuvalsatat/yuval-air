@@ -371,7 +371,7 @@ TASKS.forEach(t=>{if(done[t.id]){const b=q(t.id).querySelector('.go');if(b){b.di
 refreshGold();
 
 /* ---------- open the cover ---------- */
-track('open',LS.get('ppSeen',false)?'again':'first',{passport:true,first:!LS.get('ppSeen',false)});const firstTime=!LS.get('ppSeen',false);LS.set('ppSeen',true);
+track('open',LS.get('ppSeen',false)?'again':'first',{passport:true,first:!LS.get('ppSeen',false)});const firstTime=!LS.get('ppSeen2',false);LS.set('ppSeen',true);LS.set('ppSeen2',true);
 function openBook(){if($('book').classList.contains('open'))return;$('book').classList.add('open');tone(220,.5,'sine',.06);setTimeout(paper,500);
  setTimeout(()=>{onPage();if(firstTime)setTimeout(()=>go(1),900)},1300)}
 $('cover').addEventListener('click',openBook);
