@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הדרכון של ג׳ס</title>
+<meta name="description" content="דרכון נוסעת מתמידה. כל שבוע נפתח בו דף חדש.">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yuval Air">
+<meta property="og:title" content="הדרכון של ג׳ס">
+<meta property="og:description" content="דרכון נוסעת מתמידה. כל שבוע נפתח בו דף חדש.">
+<meta property="og:url" content="https://yuvalsatat.github.io/yuval-air/passport/">
+<meta property="og:image" content="https://yuvalsatat.github.io/yuval-air/passport/og-passport-v1.jpg">
+<meta property="og:image:secure_url" content="https://yuvalsatat.github.io/yuval-air/passport/og-passport-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Amatic+SC:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ead6;--paper2:#ece0c6;--ink:#22201c;--mute:#7a6f5c;--navy:#14213d;--navy2:#1d2f57;--gold:#c9a24a;--gold2:#e8c877;--red:#b8322a;--blue:#1f4e8c;--green:#2f6b4f;--plum:#7a2e5c;--pink:#d9467f;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#2a2420;color:var(--ink);font:17px/1.55 "Frank Ruhl Libre",Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mono{font-family:"Courier Prime",monospace;direction:ltr;unicode-bidi:isolate}
+.hand{font-family:"Amatic SC",cursive}
+#desk{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 10%,#5a4a3c 0%,#2a221c 60%,#15110e 100%);display:flex;align-items:center;justify-content:center}
+#desk::before{content:"";position:absolute;inset:0;opacity:.25;background:repeating-linear-gradient(97deg,rgba(0,0,0,.25) 0 2px,transparent 2px 9px),repeating-linear-gradient(3deg,rgba(255,255,255,.03) 0 1px,transparent 1px 5px)}
+.book{position:relative;width:min(92vw,440px);height:min(calc(100dvh - 120px),720px);perspective:1800px}
+
+/* cover */
+.cover{position:absolute;inset:0;z-index:5;border-radius:10px 22px 22px 10px;transform-origin:right center;transition:transform 1.25s cubic-bezier(.6,.05,.25,1),opacity .4s 1.05s;transform-style:preserve-3d;cursor:pointer;
+ background:radial-gradient(130% 90% at 40% 20%,#253a68 0%,#14213d 55%,#0c1427 100%);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.03),inset -14px 0 22px rgba(0,0,0,.35)}
+.cover::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.35;background:repeating-radial-gradient(circle at 30% 30%,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.cover .gold{color:var(--gold2);text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 12px rgba(232,200,119,.25)}
+.cover-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:28px}
+.cover h1{margin:0;font-weight:900;font-size:44px;letter-spacing:2px}
+.cover .en1{font:700 15px "Courier Prime";letter-spacing:6px}
+.emblem{width:150px;height:150px}
+.cover .tapme{position:absolute;bottom:26px;left:0;right:0;font-size:15px;color:rgba(232,200,119,.75);animation:breathe 2.2s infinite}
+@keyframes breathe{50%{opacity:.35}}
+.book.open .cover{transform:rotateY(-170deg);opacity:0;pointer-events:none}
+
+/* pages */
+.pages{position:absolute;inset:0;border-radius:10px 22px 22px 10px;overflow:hidden;background:var(--paper);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 18px 0 30px -12px rgba(80,50,20,.35)}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;direction:rtl}
+.track::-webkit-scrollbar{display:none}
+.page{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;overflow-y:auto;padding:26px 22px 18px;display:flex;flex-direction:column;background-attachment:local;
+ background:
+  repeating-radial-gradient(circle at 50% 42%,transparent 0 9px,rgba(31,78,140,.045) 9px 10px),
+  linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%)}
+.pages::after{content:"";position:absolute;top:0;bottom:0;right:0;width:22px;background:linear-gradient(90deg,transparent,rgba(80,50,20,.18));pointer-events:none;z-index:2}
+.pno{margin-top:auto;padding-top:22px;text-align:center;font:700 12px "Courier Prime";color:var(--mute);letter-spacing:2px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid rgba(34,32,28,.25);padding-bottom:6px;margin-bottom:14px}
+.ph b{font-size:13px;letter-spacing:1px;color:var(--mute);font-weight:700}
+.ph .mono{font-size:11px;color:var(--mute);letter-spacing:2px}
+
+/* data page */
+.dp{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start}
+.photo{width:112px;height:140px;border-radius:6px;overflow:hidden;background:#d8cdb5;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative}
+.photo svg{width:140%;height:auto;margin:-6px -20% 0;display:block}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 70% 80%,rgba(31,78,140,.18),transparent 60%)}
+.field{margin-bottom:8px}
+.field small{display:block;font:700 10.5px "Courier Prime";letter-spacing:1px;color:var(--mute);direction:ltr;text-align:right}
+.field span{display:block;font-weight:700;font-size:18px;line-height:1.2;text-align:right}
+.mrz{margin-top:18px;padding:10px 8px;background:rgba(255,255,255,.35);border-radius:4px;font:700 13.5px "Courier Prime";letter-spacing:1.4px;line-height:1.5;direction:ltr;text-align:left;color:#2b2a27;word-break:break-all}
+.dp-note{margin-top:16px;font-size:15.5px;color:#4a4236;line-height:1.6}
+
+/* stamps */
+.stamp{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid currentColor;border-radius:50%;width:138px;height:138px;padding:10px;font-family:"Courier Prime";font-weight:700;letter-spacing:1.5px;opacity:.88;mix-blend-mode:multiply;transform:rotate(-12deg)}
+.stamp::before{content:"";position:absolute;inset:6px;border:1.5px dashed currentColor;border-radius:50%}
+.stamp .s1{font-size:11px}.stamp .s2{font:700 32px/1 "Amatic SC";letter-spacing:0;margin:2px 0}.stamp .s3{font-size:12px}
+.stamp.rect{border-radius:8px;width:auto;height:auto;padding:10px 16px;transform:rotate(7deg)}.stamp.rect::before{border-radius:4px}
+.stamp-wrap{float:left;clear:left;width:132px;height:132px;margin:2px 0 6px 6px;shape-outside:circle(50%)}
+.stamp-wrap .stamp{width:126px;height:126px}
+.stamp.thunk{animation:thunk .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thunk{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.88}}
+.c-red{color:var(--red)}.c-blue{color:var(--blue)}.c-green{color:var(--green)}.c-plum{color:var(--plum)}.c-pink{color:var(--pink)}
+.ttl{font-weight:900;font-size:27px;line-height:1.15;margin:0 0 4px}
+.kick{font:700 12px "Courier Prime";letter-spacing:2px;color:var(--mute)}
+.sp-body::after{content:"";display:block;clear:both}
+.letter{white-space:pre-line;font-size:17.5px;line-height:1.75;color:#2b2723}
+.sig{display:block;font:700 34px "Amatic SC";color:var(--blue);margin-top:4px}
+
+/* locked visa */
+.visa{position:relative;flex:1;min-height:420px;margin:6px 0 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px;color:#fff;
+ background:linear-gradient(125deg,#3a5f8f,#6a4c8a 40%,#b0527a 70%,#d0915a);box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.4)}
+.visa::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.35;background:repeating-linear-gradient(60deg,rgba(255,255,255,.35) 0 2px,transparent 2px 9px),repeating-linear-gradient(-60deg,rgba(255,255,255,.18) 0 1px,transparent 1px 7px)}
+.visa>*{position:relative}
+.visa .vk{font:700 12px "Courier Prime";letter-spacing:3px;opacity:.9}
+.visa .vd{font:700 48px "Amatic SC";line-height:1}
+.visa .vt{font-size:15.5px;opacity:.95}
+.visa .holo{width:64px;height:64px;border-radius:50%;background:conic-gradient(from 0deg,#fff6,#9ff4,#f9f6,#ff94,#fff6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* forms on paper */
+.choices h4{margin:14px 0 6px;font:700 12px "Courier Prime";letter-spacing:2px;color:var(--mute)}
+.ch{width:100%;display:flex;gap:10px;align-items:center;text-align:right;padding:9px 10px;margin-bottom:6px;border:1.5px solid rgba(34,32,28,.22);border-radius:10px;background:rgba(255,255,255,.3);font-size:16.5px;line-height:1.3}
+.ch .bx{width:22px;height:22px;border:2px solid #5b5245;border-radius:50%;flex:none;display:grid;place-items:center}
+.ch.multi .bx{border-radius:5px}
+.ch.on{border-color:var(--pink);background:rgba(217,70,127,.08)}
+.ch.on .bx::after{content:"✓";font:700 18px/1 "Courier Prime";color:var(--pink)}
+.line-in{width:100%;margin-top:4px;font:17px "Frank Ruhl Libre",serif;background:transparent;border:0;border-bottom:1.5px dashed rgba(34,32,28,.4);padding:8px 2px;color:var(--ink);outline:none;border-radius:0}
+.line-in:focus{border-bottom-color:var(--pink)}
+.lbl{display:block;margin-top:14px;font-size:14.5px;color:var(--mute)}
+.go{display:block;width:100%;margin-top:16px;min-height:52px;border-radius:12px;background:var(--navy);color:var(--gold2);font:700 18px "Frank Ruhl Libre",serif;letter-spacing:.5px;box-shadow:0 6px 16px rgba(20,33,61,.35)}
+.go:disabled{background:#9b927f;color:#e9e1cf;box-shadow:none}
+.done{margin-top:12px;font:700 30px "Amatic SC";color:var(--green);line-height:1.1}
+.done:empty{display:none}
+.clauses{list-style:none;padding:0;margin:8px 0 0;counter-reset:c}
+.clauses li{counter-increment:c;position:relative;padding:7px 30px 7px 0;border-bottom:1px dotted rgba(34,32,28,.3);font-size:16.5px}
+.clauses li::before{content:counter(c) ".";position:absolute;right:0;font:700 15px "Courier Prime";color:var(--red)}
+.sigpad{display:block;width:100%;height:118px;margin-top:6px;border-radius:8px;background:rgba(255,255,255,.55);border:1.5px dashed rgba(34,32,28,.35);touch-action:none}
+.sigrow{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}.sigrow button{color:var(--red);font-weight:700}
+
+/* final page */
+.arrive{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:30px}
+.arrive .ghost{opacity:.28}
+
+/* chrome */
+.nav{direction:ltr;position:fixed;left:0;right:0;bottom:calc(var(--sab) + 14px);display:flex;justify-content:center;align-items:center;gap:14px;z-index:9;opacity:0;transition:opacity .5s .9s;pointer-events:none}
+.book.open~.nav{opacity:1;pointer-events:auto}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,234,214,.35)}.dots i.on{background:var(--gold2);width:18px;border-radius:4px}
+.arrow{width:40px;height:40px;border-radius:50%;background:rgba(243,234,214,.12);color:#f3ead6;display:grid;place-items:center;font-size:20px}
+.top{position:fixed;top:calc(var(--sat) + 12px);left:0;right:0;text-align:center;color:rgba(243,234,214,.6);font:700 12px "Courier Prime";letter-spacing:3px;z-index:9}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 70px);transform:translateX(-50%) translateY(20px);background:#22201c;color:#f3ead6;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.35s;z-index:20;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="desk">
+ <div class="top">YUVAL AIR · FREQUENT FLYER</div>
+ <div class="book" id="book">
+  <div class="pages"><div class="track" id="track"></div></div>
+  <div class="cover" id="cover" role="button" aria-label="לפתוח את הדרכון">
+   <div class="cover-in">
+    <div class="gold" style="font-size:15px;letter-spacing:4px">YUVAL AIR</div>
+    <h1 class="gold">דרכון</h1>
+    <div class="gold en1">PASSPORT</div>
+    <svg class="emblem gold" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="44"/><ellipse cx="60" cy="60" rx="20" ry="44"/><path d="M16 60h88M22 38h76M22 82h76"/><path d="M34 92c18-26 34-46 66-58" stroke-dasharray="4 5"/><path d="M96 30l10 2-6 8z" fill="currentColor"/><circle cx="34" cy="92" r="4" fill="currentColor"/></svg>
+    <div class="gold" style="font-size:19px">נוסעת מתמידה</div>
+    <div class="tapme">נגיעה כדי לפתוח</div>
+   </div>
+  </div>
+ </div>
+ <div class="nav"><button class="arrow" id="next" aria-label="הדף הבא">‹</button><div class="dots" id="dots"></div><button class="arrow" id="prev" aria-label="הדף הקודם">›</button></div>
+</div>
+<div id="toast"></div>
+<script src="../seat-1a/sprites.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+/* ---------- saving (same private sheet as seat 1A) ---------- */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwpac5Sm7c9q7q6Rvu8dLHtVKTLeF95hqXlO-YGqVuKa4G5XVPpPsoqflNnrwuzp1Zi/exec';
+const LS={get(k,d){try{const v=localStorage.getItem('ya_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ya_'+k,JSON.stringify(v))}catch(e){}}};
+const u=new URL(location.href);
+if(u.searchParams.get('test')==='1')LS.set('test',true);if(u.searchParams.get('test')==='0')LS.set('test',false);
+if(u.searchParams.get('captain')==='1')LS.set('nolog',true);if(u.searchParams.get('captain')==='0')LS.set('nolog',false);
+if(u.searchParams.get('stopsall')==='1')LS.set('stopsall',true);if(u.searchParams.get('stopsall')==='0')LS.set('stopsall',false);
+const TEST=LS.get('test',false),NOLOG=LS.get('nolog',false),ALL=LS.get('stopsall',false);
+const SID=(()=>{let s=sessionStorage.getItem('ya_psid');if(!s){s=(TEST?'TEST-':'')+'pp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);sessionStorage.setItem('ya_psid',s)}return s})();
+const DEVICE=(()=>{const m=/iPhone|iPad|Android|Mac|Windows/.exec(navigator.userAgent);return (m?m[0]:'other')+' '+screen.width+'x'+screen.height})();
+let queue=LS.get('queue',[]),busy=false;
+function track(ev,value,details){if(NOLOG)return;queue.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),ts:Date.now(),ev,screen:'passport',value:value==null?'':String(value).slice(0,1500),details:Object.assign({},details||{},TEST?{test:true}:{}),sid:SID,device:DEVICE,test:TEST});LS.set('queue',queue);flush()}
+async function flush(){if(busy||!queue.length)return;busy=true;try{while(queue.length){await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(queue[0]),keepalive:true});queue.shift();LS.set('queue',queue)}}catch(e){}finally{busy=false}}
+setInterval(flush,8000);addEventListener('online',flush);
+let act=0,lt=Date.now();setInterval(()=>{if(document.visibilityState==='visible'){const n=Date.now();act+=Math.min(5,(n-lt)/1000);lt=n}else lt=Date.now()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){track('time',Math.round(act),{seconds:Math.round(act)});flush()}else lt=Date.now()});
+window.PP={queue:()=>queue,flush};
+
+/* ---------- sound ---------- */
+let ac=null;const tone=(f,d,t,v,w)=>{if(!ac)return;const c=ac,s=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.1,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d+.05)};
+const thunk=()=>{if(!ac)return;const c=ac,b=c.createBuffer(1,c.sampleRate*.12,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=600;const g=c.createGain();g.gain.value=.6;s.connect(f).connect(g).connect(c.destination);s.start();tone(90,.15,'sine',.25)};
+const paper=()=>{if(!ac)return;const c=ac,b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*.5*Math.sin(Math.PI*i/a.length);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=1800;const g=c.createGain();g.gain.value=.12;s.connect(f).connect(g).connect(c.destination);s.start()};
+document.addEventListener('pointerdown',()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}else if(ac.state==='suspended')ac.resume()},{passive:true});
+
+/* ---------- dates ---------- */
+const IL=(y,m,d,h,mi)=>Date.UTC(y,m-1,d,(h||9)-2,mi||0);
+const ARRIVE=Date.UTC(2027,0,20,15,20),DATE3=IL(2026,12,15,23,15);
+const fmtD=t=>new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',day:'numeric',month:'numeric'}).format(new Date(t));
+const daysLeft=()=>Math.max(0,Math.floor((ARRIVE-Date.now())/864e5));
+const daysTo=t=>Math.max(0,Math.ceil((t-Date.now())/864e5));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* ---------- content ---------- */
+const STOPS=[
+ {id:'s1',at:IL(2026,12,13,9),title:'תשובה מהקברניט',kick:'STOPOVER 01',ink:'c-blue',stamp:'מכתב'},
+ {id:'s2',at:IL(2026,12,20,9),title:'המטבח של הקברניט',kick:'STOPOVER 02',ink:'c-red',stamp:'מטבח'},
+ {id:'s3',at:IL(2026,12,27,9),title:'הסכם צפייה משותפת',kick:'STOPOVER 03',ink:'c-green',stamp:'חתום'},
+ {id:'s4',at:IL(2027,1,3,9),title:'שאלות לקברניט',kick:'STOPOVER 04',ink:'c-plum',stamp:'שאלות'},
+ {id:'s5',at:IL(2027,1,10,9),title:'תוכנית הנחיתה',kick:'STOPOVER 05',ink:'c-pink',stamp:'נחיתה'}
+];
+const isOpen=s=>ALL||Date.now()>=s.at;
+let seen=LS.get('stopsSeen',{}),saved=LS.get('stopsSaved',{});
+const KITCHEN={rats:['חזה עוף, אורז ובטטה. הקלאסיקה','שקשוקה עם הרבה ביצים ולחם טוב','סלמון בתנור עם ירקות צלויים, כמו בסיאטל','בוריטו בול: בקר טחון, שעועית שחורה, אבוקדו','פנקייק חלבון עם חמאת בוטנים ובננה','קערת יוגורט, גרנולה ופירות'],treats:['מק אנד צ׳יז אמיתי, עם שלוש גבינות','צלעות ברביקיו שמתבשלות כל היום','סמורס על האש: מרשמלו, שוקולד וביסקוויט','סינמון רולס חמים עם ציפוי','כנפיים חריפות עם רוטב רנץ׳','קלאם צ׳אודר בתוך לחם עגול','המבורגר ביתי עם צ׳יפס מהתנור','ערימת פנקייקים עם סירופ מייפל']};
+const CLAUSES=['אף צד לא רואה פרק לבד. גם לא «רק את ההתחלה».','הפרק הראשון נצפה רק אחרי הנחיתה.','על הספה יש ג׳אנק אמריקאי. בלי ויכוחים.','פופקורן בחמאה בקערה אחת, באמצע.','מותר להגיד «עוד פרק אחד» רק פעמיים בערב.','מי שנרדם באמצע פרק, מכין את הנשנושים לפרק הבא.','ספוילרים מהאינטרנט נחשבים לבגידה בצוות.'];
+const QUESTIONS=['מה הטיסה הכי מוזרה שטסת?','מה הדבר הכי אמריקאי שעשית החודש?','איזה חטיף אמריקאי שווה מקום במזוודה?','מה הדבר הכי מוזר שראית בסופר שם?','מה יותר טוב שם, ומה הכי חסר לך מפה?','ראית כבר דוב?','מה הדבר הראשון שתאכל כשתנחת?','איך נראה אצלך יום חופש מושלם?','איזו סדרה נראה אחרי ברייקינג בד?','מה הכי קשה לך באימונים?','לאן היית טס בפעם הבאה?','מה המנה שאתה הכי גאה בה?','מה ההרגל הכי מוזר שלך בבוקר?'];
+const LANDING=['קופסת דונאטס שלמה, רק לשנינו','הפרק הראשון של ברייקינג בד','ארוחת בוקר אמריקאית ענקית: ביצים, האש בראונס ופנקייקים','צ׳יזבורגר ומילקשייק בדיינר','אימון זוגי. מי שמפסיד מבשל ערב','ערב טעימות של חטיפים מהמזוודה','ארוחה שהקברניט מבשל','טיול עם מצלמת פילם','לראות שקיעה בים'];
+const choice=(g,list,multi)=>list.map((o,i)=>`<button class="ch ${multi?'multi':''}" type="button" data-g="${g}" data-i="${i}"><span class="bx"></span><span>${o}</span></button>`).join('');
+
+function stampHTML(s,anim){return `<div class="stamp-wrap"><div class="stamp ${s.ink} ${anim?'thunk':''}"><span class="s1 mono">${s.kick}</span><span class="s2">${s.stamp}</span><span class="s3 mono">${fmtD(s.at).replace(/\./g,' · ')}</span></div></div>`}
+function body(s){
+ if(s.id==='s1'){const dl=Date.now()<DATE3?'\nודרך אגב, ראיתי שקבעת עם הדייל לשלישי. הוא כבר מגהץ את הווסט.':'';
+  return `<div class="letter">ג׳ס הנוסעת, שלום.
+תודה על המשוב. צוות הקבינה קרא אותו פעמיים. הקברניט, קצת יותר.
+לגבי אורך הטיסה: צודקת. ${daysLeft()} ימים זה הרבה, גם במחלקה ראשונה.
+אז הנפקנו לך דרכון. כל שבוע נפתח בו דף חדש, עם חותמת חדשה, לבד, בלי שצריך לבקש.
+לא צריך לעשות כלום חוץ מלחזור לדפדף.${dl}
+נתראה בדף הבא,</div><span class="sig">הקברניט</span>`}
+ if(s.id==='s2')return `<div class="letter">שאלת אם אני בשלן. התשובה בדף הזה.
+<bdi>90%</bdi> מהשבוע אוכלים כמו <bdi>gym rats</bdi>, ובשאר הזמן יש מטעמים. בחרי אחת מכל צד, והקברניט מתחיל להתאמן.</div>
+ <div class="choices"><h4><span class="mono">90% · GYM RATS</span></h4>${choice('rats',KITCHEN.rats)}<h4>שאר הזמן · מטעמים</h4>${choice('treats',KITCHEN.treats)}</div>
+ <label class="lbl">משהו שאת רוצה שאלמד להכין (לא חובה)<input class="line-in" id="kFree" maxlength="120" autocomplete="off"></label>
+ <button class="go" id="kSave" type="button" disabled>לחתום בספר המתכונים</button><div class="done" id="kDone"></div>`;
+ if(s.id==='s3')return `<div class="letter">אמרו לך לראות ברייקינג בד. אמרו לך גם לחכות. לפני שממשיכים, צריך לחתום.</div>
+ <ol class="clauses">${CLAUSES.map(c=>`<li>${c}</li>`).join('')}</ol>
+ <label class="lbl">סעיף שאת מוסיפה (לא חובה)<input class="line-in" id="cAdd" maxlength="140" autocomplete="off"></label>
+ <div class="lbl">חתימת הנוסעת</div><canvas class="sigpad" id="sigPad"></canvas>
+ <div class="sigrow"><span>חותמים עם האצבע</span><button type="button" id="sigClear">למחוק</button></div>
+ <button class="go" id="cSign" type="button" disabled>חתימה על ההסכם</button><div class="done" id="cDone"></div>`;
+ if(s.id==='s4')return `<div class="letter">לפני הדייט הטלפוני הבא: בחרי <span class="mono">3</span> שאלות. הקברניט מקבל אותן מראש ועונה בשיחה. בלי להתכונן. טוב, קצת.</div>
+ <div class="choices">${choice('q',QUESTIONS,true)}</div>
+ <label class="lbl">או שאלה משלך (לא חובה)<input class="line-in" id="qOwn" maxlength="140" autocomplete="off"></label>
+ <button class="go" id="qSave" type="button" disabled>שליחה לתא הטייס</button><div class="done" id="qDone"></div>`;
+ if(s.id==='s5')return `<div class="letter">הטיסה מתקרבת לסוף. סעיף ראשון כבר סגור: איסוף מהשדה.
+מה עוד עושים ביום הראשון? בחרי עד <span class="mono">3</span>.</div>
+ <div class="choices">${choice('l',LANDING,true)}</div>
+ <label class="lbl">משהו אחר (לא חובה)<input class="line-in" id="lOwn" maxlength="140" autocomplete="off"></label>
+ <button class="go" id="lSave" type="button" disabled>לחתום על התוכנית</button><div class="done" id="lDone"></div>`;
+}
+
+/* ---------- build the booklet ---------- */
+const track_=$('track');
+const pages=[];
+pages.push(`<section class="page" data-p="data"><div class="ph"><b>פרטי הנוסעת</b><span class="mono">YA · 1A</span></div>
+ <div class="dp"><div class="photo">${window.SPR?SPR.portraitJess:''}</div><div>
+  <div class="field"><small>NAME · שם</small><span>ג׳ס</span></div>
+  <div class="field"><small>SEAT · מושב</small><span class="mono">1A</span></div>
+  <div class="field"><small>FLIGHT · טיסה</small><span class="mono">YA 1312</span></div>
+  <div class="field"><small>VALID UNTIL · בתוקף עד</small><span>הנחיתה, <bdi class="mono">20.1</bdi></span></div>
+ </div></div>
+ <div class="dp-note">דרכון של נוסעת מתמידה. כל שבוע נפתח כאן דף חדש עם חותמת. דפדפי שמאלה.</div>
+ <div class="mrz">P&lt;YAIR&lt;&lt;JESS&lt;&lt;&lt;&lt;&lt;SEAT1A&lt;&lt;&lt;&lt;&lt;&lt;<br>YA1312&lt;&lt;TLV&lt;SEA&lt;&lt;&lt;&lt;HEARTS&lt;ON&lt;MY&lt;SLEEVE</div>
+ <div class="pno">01</div></section>`);
+STOPS.forEach((s,i)=>{
+ const o=isOpen(s);
+ pages.push(`<section class="page" data-p="${s.id}"><div class="ph"><b>ויזה ${i+1}</b><span class="mono">${s.kick}</span></div>
+ ${o?`<div class="kick">${s.kick}</div><h2 class="ttl">${s.title}</h2><div class="sp-body" data-s="${s.id}">${stampHTML(s,!seen[s.id])}${body(s)}</div>`
+   :`<div class="visa" data-lock="${s.id}"><div class="vk">VISA · NOT YET ISSUED</div><div class="holo"></div><div class="vd">${fmtD(s.at)}</div><div class="vt">הדף הזה נפתח בעוד ${daysTo(s.at)} ימים.<br>הקברניט לא מגלה מה יש בו.</div></div>`}
+ <div class="pno">${String(i+2).padStart(2,'0')}</div></section>`)});
+pages.push(`<section class="page" data-p="arrive"><div class="ph"><b>יעד</b><span class="mono">ARRIVAL</span></div>
+ <div class="arrive"><div class="stamp rect c-blue ghost"><span class="s1 mono">ARRIVED · TLV</span><span class="s2">הגעתי</span><span class="s3 mono">20 · 1 · 17:20</span></div>
+ <div class="letter" style="text-align:center">החותמת האחרונה עוד לא הוטבעה.<br>היא מחכה לשדה: יום רביעי, 20 בינואר, בשעה 17:20.<br>עוד ${daysLeft()} ימים.</div></div>
+ <div class="pno">${String(STOPS.length+2).padStart(2,'0')}</div></section>`);
+track_.innerHTML=pages.join('');
+const dots=$('dots');dots.innerHTML=pages.map(()=>'<i></i>').join('');
+const P=[...track_.children];
+function cur(){const w=track_.clientWidth;return Math.round(Math.abs(track_.scrollLeft)/w)}
+function go(n){n=Math.max(0,Math.min(P.length-1,n));P[n].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+$('next').onclick=()=>go(cur()+1);$('prev').onclick=()=>go(cur()-1);
+let lastPage=-1;
+track_.addEventListener('scroll',()=>{clearTimeout(track_.t);track_.t=setTimeout(onPage,120)},{passive:true});
+function onPage(){const n=cur();[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));if(n===lastPage)return;lastPage=n;paper();
+ const id=P[n].dataset.p;const s=STOPS.find(x=>x.id===id);
+ if(s&&isOpen(s)){const first=!seen[s.id];seen[s.id]=Date.now();LS.set('stopsSeen',seen);track('stop_open',s.title,{id:s.id,first});if(first){const st=P[n].querySelector('.stamp');if(st){st.classList.remove('thunk');void st.offsetWidth;st.classList.add('thunk');setTimeout(thunk,120)}}}
+}
+P.forEach(pg=>{const l=pg.querySelector('[data-lock]');if(l)l.onclick=()=>{tone(320,.08,'square',.04);toast('הוויזה עוד לא הונפקה. שווה לחכות.')}});
+
+/* ---------- interactions ---------- */
+const chosen=(root,g,list)=>[...root.querySelectorAll(`.ch.on[data-g="${g}"]`)].map(b=>list[+b.dataset.i]);
+function picks(root,max){root.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const g=b.dataset.g,grp=[...root.querySelectorAll(`.ch[data-g="${g}"]`)];if(b.classList.contains('multi')){if(!b.classList.contains('on')&&grp.filter(x=>x.classList.contains('on')).length>=(max||3)){toast('עד 3. הקברניט לא יעמוד ביותר.');return}b.classList.toggle('on')}else grp.forEach(x=>x.classList.toggle('on',x===b));tone(1200,.04,'triangle',.05);root.dispatchEvent(new Event('picked'))})}
+function stampDone(root,id,msg,doneId,btnId){saved[id]=Date.now();LS.set('stopsSaved',saved);$(doneId).textContent=msg;$(btnId).disabled=true;thunk()}
+const q=id=>track_.querySelector(`.sp-body[data-s="${id}"]`);
+if(q('s2')){const r=q('s2');picks(r);r.addEventListener('picked',()=>{$('kSave').disabled=!(chosen(r,'rats',KITCHEN.rats).length&&chosen(r,'treats',KITCHEN.treats).length)});
+ $('kSave').onclick=()=>{const a=chosen(r,'rats',KITCHEN.rats)[0],b=chosen(r,'treats',KITCHEN.treats)[0],f=$('kFree').value.trim();track('kitchen_pick',`${a} | ${b}${f?' | '+f:''}`,{rats:a,treats:b,wish:f});stampDone(r,'s2','נרשם בספר המתכונים. הקברניט מתאמן.','kDone','kSave')}}
+if(q('s3')){const cv=$('sigPad');let c,len=0,last=null,dr=false;const setup=()=>{const b=cv.getBoundingClientRect();if(!b.width)return;const d=Math.min(3,devicePixelRatio||1);cv.width=b.width*d;cv.height=b.height*d;c=cv.getContext('2d');c.scale(d,d);c.lineWidth=2.4;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#1f4e8c'};
+ const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.addEventListener('pointerdown',e=>{if(!c)setup();dr=true;last=pt(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+ cv.addEventListener('pointermove',e=>{if(!dr)return;const p=pt(e);c.beginPath();c.moveTo(last[0],last[1]);c.lineTo(p[0],p[1]);c.stroke();len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p;if(len>40&&!saved.s3)$('cSign').disabled=false});
+ const up=()=>{dr=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('sigClear').onclick=()=>{if(c)c.clearRect(0,0,cv.width,cv.height);len=0;$('cSign').disabled=true};
+ $('cSign').onclick=()=>{const a=$('cAdd').value.trim();track('contract_sign',a?'נחתם · סעיף שלה: '+a:'נחתם',{clauseAdded:a,strokeLength:Math.round(len)});stampDone(q('s3'),'s3','ההסכם נחתם. עותק נשמר אצל הקברניט.','cDone','cSign')}}
+if(q('s4')){const r=q('s4');picks(r,3);const up=()=>{$('qSave').disabled=!(chosen(r,'q',QUESTIONS).length||$('qOwn').value.trim())};r.addEventListener('picked',up);$('qOwn').addEventListener('input',up);
+ $('qSave').onclick=()=>{const a=chosen(r,'q',QUESTIONS),o=$('qOwn').value.trim();track('questions_pick',[...a,o].filter(Boolean).join(' | '),{questions:a,own:o});stampDone(r,'s4','השאלות בדרך לתא הטייס.','qDone','qSave')}}
+if(q('s5')){const r=q('s5');picks(r,3);const up=()=>{$('lSave').disabled=!(chosen(r,'l',LANDING).length||$('lOwn').value.trim())};r.addEventListener('picked',up);$('lOwn').addEventListener('input',up);
+ $('lSave').onclick=()=>{const a=chosen(r,'l',LANDING),o=$('lOwn').value.trim();track('landing_plan',[...a,o].filter(Boolean).join(' | '),{plan:a,own:o});stampDone(r,'s5','התוכנית נחתמה. נתראה בשדה.','lDone','lSave')}}
+['s2','s3','s4','s5'].forEach(id=>{if(saved[id]&&q(id)){const b=q(id).querySelector('.go');if(b){b.disabled=true;b.textContent='נחתם ✓'}}});
+
+/* ---------- open the cover ---------- */
+track('open',LS.get('ppSeen',false)?'again':'first',{passport:true,first:!LS.get('ppSeen',false)});LS.set('ppSeen',true);
+function openBook(){if($('book').classList.contains('open'))return;$('book').classList.add('open');tone(220,.5,'sine',.06);setTimeout(paper,500);
+ const firstNew=P.findIndex(pg=>{const s=STOPS.find(x=>x.id===pg.dataset.p);return s&&isOpen(s)&&!seen[s.id]});
+ setTimeout(()=>{onPage();if(firstNew>0)setTimeout(()=>go(firstNew),900)},1300)}
+$('cover').addEventListener('click',openBook);
+window.PP.go=go;window.PP.openBook=openBook;window.PP.cur=cur;
+})();
+</script>
+</body>
+</html>
