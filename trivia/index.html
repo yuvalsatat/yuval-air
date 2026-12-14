@@ -234,6 +234,7 @@ bdi{unicode-bidi:isolate}
  <div class="status" id="rstatus"></div>
  <button class="gold-btn" id="startGo" hidden>להתחיל</button>
  <button class="link" id="offline">לשחק בלי חיבור</button>
+ <button class="link" id="newGame" hidden>משחק חדש מאפס</button>
  <button class="link" id="swap">לא <span id="swapName"></span>? להחליף צד</button>
 </section>
 
@@ -277,6 +278,7 @@ bdi{unicode-bidi:isolate}
  </div>
  <div class="rem-note" id="remNote"></div>
  <button class="gold-btn" id="rematch">ריוואנש</button>
+ <button class="link" id="newGame2">משחק חדש מאפס</button>
 </section>
 
 <div class="pop off" id="pop"><div class="card" id="card"></div></div>
@@ -448,9 +450,11 @@ function seeded(n,seed){const a=[...Array(n).keys()];let x=seed;for(let k=a.leng
 function dareFor(r,i){const g=other(qAt(r,i).about);const pool=DARES.map((d,k)=>k).filter(k=>!DARES[k].only||DARES[k].only===g);const p=seeded(pool.length,7+r*31+(g==='y'?11:0));return pool[p[Math.floor(i/2)%pool.length]]}
 
 /* ---------- state ---------- */
-let ME=LS.get('tvwho',null);
-let st=LS.get('tvst',{room:null,r:0,q:0,a:{},d:{},s:0,offline:false,eggs:{}});
-const save=()=>LS.set('tvst',st);
+let ME=LS.get('tvwho2',null);
+const fresh=()=>({room:null,r:0,q:0,a:{},d:{},s:0,offline:false,eggs:{},t:Date.now()});
+let st=LS.get('tvst2',null);
+if(!st||!st.t||Date.now()-st.t>6*3600*1000)st=fresh();      // a game older than 6 hours never carries over
+const save=()=>LS.set('tvst2',st);
 let P=null,lastOk=0,lastFetchTry=0,manualTruth={};
 const EGGS_TOTAL=14;
 
@@ -459,9 +463,11 @@ function show(id){['who','room','game','end'].forEach(x=>$(x).classList.toggle('
 function pad(n){return (n<10?'0':'')+n}
 
 /* who */
-function pickWho(w){ME=w;LS.set('tvwho',w);S.sting();track('tv_who',NAME[w]);track('tv_open',NAME[w],{first:true});goRoom()}
+function pickWho(w){ME=w;LS.set('tvwho2',w);S.sting();track('tv_who',NAME[w]);track('tv_open',NAME[w],{first:true});goRoom()}
 $('isJ').onclick=()=>pickWho('j');$('isY').onclick=()=>pickWho('y');
-$('swap').onclick=()=>{ME=null;LS.set('tvwho',null);show('who')};
+$('swap').onclick=()=>{ME=null;LS.set('tvwho2',null);show('who')};
+function newGame(){if(!confirm('להתחיל משחק חדש מאפס?'))return;st=fresh();manualTruth={};manualGuess={};P=null;save();track('tv_new','משחק חדש');goRoom()}
+$('newGame').onclick=newGame;$('newGame2').onclick=newGame;
 
 /* room */
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -469,6 +475,7 @@ function goRoom(){
  show('room');$('swapName').textContent=NAME[ME];
  $('roomTitle').textContent=G(ME,'היי ג׳ס. נכנסים לאולפן','היי יובל. נכנסים לאולפן');
  $('joinHint').textContent=G(ME,'הקוד שיובל הקריא:','הקוד שג׳ס הקריאה:');
+ $('newGame').hidden=!st.room;
  if(st.room){showCode();}
  else{$('roomPick').hidden=false;$('roomMade').hidden=true;$('roomJoin').hidden=true;$('startGo').hidden=true;$('rstatus').textContent=''}
 }
@@ -477,10 +484,10 @@ function showCode(){
  $('codebox').innerHTML='';[...st.room].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;$('codebox').appendChild(s)});
  $('startGo').hidden=false;roomStatus();
 }
-$('mkRoom').onclick=()=>{let c='';const rnd=crypto.getRandomValues(new Uint32Array(5));for(let k=0;k<5;k++)c+=ABC[rnd[k]%ABC.length];st.room=c;st.offline=false;creator=true;save();S.lock();track('tv_room',c);showCode();poll()};
+$('mkRoom').onclick=()=>{let c='';const rnd=crypto.getRandomValues(new Uint32Array(5));for(let k=0;k<5;k++)c+=ABC[rnd[k]%ABC.length];st.room=c;st.offline=false;creator=true;st.t=Date.now();save();S.lock();track('tv_room',c);showCode();poll()};
 $('haveCode').onclick=()=>{$('roomPick').hidden=true;$('roomJoin').hidden=false;setTimeout(()=>$('codein').focus(),50)};
 $('codein').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
-$('joinGo').onclick=()=>{const c=$('codein').value.trim().toUpperCase();if(!/^[A-Z2-9]{5}$/.test(c)){$('codein').focus();return}st.room=c;st.offline=false;save();S.lock();joinedAt=Date.now();track('tv_join',c);showCode();poll()};
+$('joinGo').onclick=()=>{const c=$('codein').value.trim().toUpperCase();if(!/^[A-Z2-9]{5}$/.test(c)){$('codein').focus();return}st.room=c;st.offline=false;st.t=Date.now();save();S.lock();joinedAt=Date.now();track('tv_join',c);showCode();poll()};
 let joinedAt=0;
 function roomStatus(){
  if(!st.room)return;const o=other(ME),el=$('rstatus');
@@ -490,7 +497,7 @@ function roomStatus(){
  else{el.innerHTML='<span class="dot wait"></span>מתחבר לאולפן...';$('startGo').textContent='להתחיל'}
 }
 $('startGo').onclick=()=>{S.sting();show('game');render();nightOwl()};
-$('offline').onclick=()=>{st.room=null;st.offline=true;save();S.sting();show('game');render();nightOwl()};
+$('offline').onclick=()=>{st.room=null;st.offline=true;st.t=Date.now();save();S.sting();show('game');render();nightOwl()};
 
 /* ---------- live sync: poll every 2 s ---------- */
 async function poll(){
