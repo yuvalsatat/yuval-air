@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>טריוויג׳ס, חלק ב׳</title>
+<meta name="description" content="עשר שאלות אחרונות, ואז מגלים מה קורה בסוף.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yuval Air">
+<meta property="og:title" content="טריוויג׳ס, חלק ב׳: הסוף">
+<meta property="og:description" content="עשר שאלות אחרונות, ואז מגלים מה קורה בסוף.">
+<meta property="og:url" content="https://yuvalsatat.github.io/yuval-air/trivia2/">
+<meta property="og:image" content="https://yuvalsatat.github.io/yuval-air/trivia/og-duel-v1.jpg">
+<meta property="og:image:secure_url" content="https://yuvalsatat.github.io/yuval-air/trivia/og-duel-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#070b1f">
+<link rel="apple-touch-icon" href="../passport/icon-180.png">
+<link rel="icon" type="image/png" href="../passport/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@500;700;800&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#070b1f;--navy2:#111a44;--gold:#e8c877;--gold2:#ffdf8a;--ok:#46d39a;--bad:#ff5a5a;--txt:#eef1ff;--mute:#8f9bd0;--jess:#ff4f8b;--yuv:#ffd25e;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--navy);color:var(--txt);font:17px/1.45 "Assistant",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit}
+.led{font-family:"Courier Prime",monospace;direction:ltr;unicode-bidi:isolate;font-weight:700}
+bdi{unicode-bidi:isolate}
+/* stage */
+#stage{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(90% 55% at 50% 0%,#1c2b78 0%,#0d1440 45%,var(--navy) 80%)}
+#stage .beam{position:absolute;top:-10%;width:70%;height:120%;opacity:.15;filter:blur(2px);background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(255,223,138,.9) 8deg,transparent 18deg)}
+#stage .b1{left:-25%;transform:rotate(14deg);animation:sweep 7s ease-in-out infinite}
+#stage .b2{right:-25%;transform:rotate(-14deg);animation:sweep 7s ease-in-out infinite reverse}
+#stage .b3{left:15%;width:70%;opacity:.07;background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(255,79,139,.9) 6deg,transparent 14deg);animation:sweep2 9s ease-in-out infinite}
+@keyframes sweep{50%{transform:rotate(-6deg)}}
+@keyframes sweep2{50%{transform:rotate(10deg)}}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-30%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,120,255,.22),transparent)}
+.bulbs{position:absolute;left:0;right:0;top:calc(var(--sat) + 2px);display:flex;justify-content:space-around;padding:0 6px}
+.bulbs i{width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2);animation:bulb 1.6s infinite}
+.bulbs i:nth-child(2n){animation-delay:.8s}
+@keyframes bulb{50%{opacity:.25;box-shadow:none}}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--sat) + 16px) 16px calc(var(--sab) + 14px);transition:opacity .5s;overflow-y:auto}
+.screen.off{opacity:0;pointer-events:none}
+.gold-btn{padding:15px 30px;border-radius:40px;font-weight:800;font-size:20px;color:#1a1200;background:linear-gradient(180deg,#ffe7a3,#e2b54f);box-shadow:0 0 0 3px rgba(255,223,138,.25),0 10px 30px rgba(232,200,119,.35)}
+.gold-btn:disabled{opacity:.45}
+.ghost{padding:13px 22px;border-radius:40px;font-weight:800;font-size:17px;border:2px solid rgba(232,200,119,.55);color:var(--gold2);background:rgba(10,16,50,.6)}
+.link{font-size:14px;color:var(--mute);text-decoration:underline;margin-top:10px}
+.fine{font-size:13px;color:var(--mute)}
+/* logo */
+.brand{font:700 12px "Courier Prime";letter-spacing:5px;color:var(--mute)}
+.logo{position:relative;margin:18px 0 6px;text-align:center}
+.logo h1{margin:0;font:900 58px/1 "Frank Ruhl Libre";color:var(--gold2);text-shadow:0 0 18px rgba(255,210,110,.55),0 3px 0 #8a6a1e}
+.logo .ring{position:absolute;inset:-16px -24px;border:2px solid rgba(232,200,119,.45);border-radius:40px;box-shadow:0 0 24px rgba(232,200,119,.25),inset 0 0 24px rgba(232,200,119,.15)}
+.vsline{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font:900 26px "Frank Ruhl Libre"}
+.vsline .j{color:var(--jess);text-shadow:0 0 14px rgba(255,79,139,.6)}
+.vsline .y{color:var(--yuv);text-shadow:0 0 14px rgba(255,210,94,.6)}
+.vsline .x{font-size:16px;color:var(--mute)}
+/* who */
+#who{justify-content:center;text-align:center;gap:10px}
+.who-row{display:flex;gap:14px;margin-top:26px}
+.who-btn{width:140px;padding:18px 8px 14px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:21px;background:linear-gradient(180deg,#16205a,#0c1440);border:2px solid rgba(121,160,255,.45)}
+.who-btn.j{border-color:rgba(255,79,139,.75);box-shadow:0 0 22px rgba(255,79,139,.25)}
+.who-btn.y{border-color:rgba(255,210,94,.75);box-shadow:0 0 22px rgba(255,210,94,.22)}
+.av{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 26px "Frank Ruhl Libre";color:#1a1200}
+.av.j{background:radial-gradient(circle at 35% 30%,#ffb3cd,#ff4f8b)}
+.av.y{background:radial-gradient(circle at 35% 30%,#fff0b8,#e2a92f)}
+.av.sm{width:30px;height:30px;font-size:14px}
+#who p{max-width:320px;margin:8px 0 0;color:#d6dcff}
+/* room */
+#room{justify-content:center;text-align:center;gap:12px}
+#room h2{margin:0;font:900 30px "Frank Ruhl Libre";color:#fff}
+.codebox{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.codebox span{width:52px;height:66px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 40px "Courier Prime";color:var(--gold2);background:#05081c;border:2px solid rgba(232,200,119,.5);text-shadow:0 0 12px rgba(255,210,110,.8);box-shadow:inset 0 0 14px rgba(0,0,0,.8)}
+.codein{width:240px;text-align:center;letter-spacing:10px;font:700 34px "Courier Prime";text-transform:uppercase;padding:10px;border-radius:14px;border:2px solid rgba(232,200,119,.5);background:#05081c;color:var(--gold2);direction:ltr}
+.codein:focus{outline:none;border-color:var(--gold2)}
+.status{display:flex;align-items:center;gap:8px;justify-content:center;font-size:16px;color:#d6dcff;min-height:26px}
+.dot{width:10px;height:10px;border-radius:50%;background:#555c86}
+.dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot.wait{background:var(--gold);animation:bulb 1s infinite}
+.roomopts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:330px;margin-top:10px}
+/* game */
+#game,#end{padding-top:calc(var(--sat) + 34px)}
+#game{gap:8px}
+.board{width:100%;max-width:460px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:#05081c;border:2px solid rgba(232,200,119,.4);box-shadow:inset 0 0 18px rgba(0,0,0,.9),0 0 20px rgba(232,200,119,.12)}
+.side{display:flex;align-items:center;gap:8px}
+.side.y{flex-direction:row-reverse}
+.side .nm{font-weight:800;font-size:15px}
+.side.j .nm{color:var(--jess)}.side.y .nm{color:var(--yuv)}
+.seg{font:700 38px/1 "Courier Prime";direction:ltr;text-shadow:0 0 12px currentColor;min-width:46px;text-align:center}
+.side.j .seg{color:var(--jess)}.side.y .seg{color:var(--yuv)}
+.qnum{display:flex;flex-direction:column;align-items:center;line-height:1}
+.qnum b{font:700 44px/1 "Courier Prime";color:#fff;text-shadow:0 0 14px rgba(150,180,255,.9);direction:ltr}
+.qnum span{font:700 11px "Courier Prime";color:var(--mute);letter-spacing:2px;direction:ltr}
+.board.flip{animation:flip 3s ease-in-out}
+@keyframes flip{15%,85%{transform:rotate(180deg)}}
+.about{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:30px;background:rgba(10,16,50,.8);border:1px solid rgba(143,155,208,.35);font-size:15px}
+.about b{font-weight:800}
+.about.j{border-color:rgba(255,79,139,.6)}.about.y{border-color:rgba(255,210,94,.6)}
+.qbox{width:100%;max-width:460px;padding:12px 14px;border-radius:16px;text-align:center;background:linear-gradient(180deg,#1a2564,#0f1745);border:2px solid rgba(232,200,119,.55);box-shadow:0 0 22px rgba(232,200,119,.15)}
+.qbox .q{font:700 21px/1.3 "Frank Ruhl Libre";color:#fff}
+.timer{position:relative;width:100%;max-width:460px;height:26px;border-radius:13px;background:#05081c;border:1.5px solid rgba(232,200,119,.4);overflow:hidden}
+.timer i{position:absolute;inset:0 0 0 auto;width:100%;background:linear-gradient(90deg,#e2b54f,#ffe7a3);transition:width .1s linear}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 17px "Courier Prime";color:#fff;direction:ltr;text-shadow:0 0 4px #000,0 0 8px #000}
+.timer.low i{background:linear-gradient(90deg,#ff5a5a,#ff9a9a)}
+.timer.low{animation:blink .5s steps(2) infinite}
+.timer.off{visibility:hidden}
+.hint{font-size:15px;color:#c9d2ff;text-align:center;max-width:440px;min-height:22px}
+.hint b{color:var(--gold2)}
+.answers{display:flex;flex-direction:column;gap:9px;width:100%;max-width:460px}
+.ans{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:40px;text-align:right;font-weight:700;font-size:18px;line-height:1.25;background:linear-gradient(180deg,#16205a,#0c1440);border:2px solid rgba(121,160,255,.45);transition:transform .15s,background .3s,border-color .3s,opacity .3s}
+.ans:active{transform:scale(.98)}
+.ans .k{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 15px "Assistant";background:rgba(121,160,255,.18);color:#bcd0ff}
+.ans .v{flex:1}
+.ans .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.tag.truth{background:var(--ok);color:#002a1a}
+.tag.j{background:var(--jess);color:#fff}
+.tag.y{background:var(--yuv);color:#2a1c00}
+.ans.known{border-color:rgba(70,211,154,.8);box-shadow:0 0 14px rgba(70,211,154,.25)}
+.ans.mine{border-color:var(--gold2);background:linear-gradient(180deg,#3a3420,#1d1a0e)}
+.ans.mine .k{background:var(--gold);color:#2a1c00}
+.ans.right{border-color:var(--ok);background:linear-gradient(180deg,#14553e,#0b3326)}
+.ans.right .k{background:var(--ok);color:#002a1a}
+.ans.wrong{border-color:var(--bad);background:linear-gradient(180deg,#5a1622,#330b12)}
+.ans.dim{opacity:.38}
+.ans[disabled]{cursor:default}
+.wait{display:flex;align-items:center;gap:8px;font-size:15px;color:#d6dcff;min-height:24px}
+.res{width:100%;max-width:460px;text-align:center;display:none}
+.res.on{display:block;animation:up .45s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.res h3{margin:0;font:900 26px "Frank Ruhl Libre"}
+.res h3.ok{color:var(--ok)}.res h3.bad{color:var(--bad)}
+.res .why{font-size:16px;color:#d6dcff}
+.res .ev{font-size:13px;color:var(--mute)}
+.manual{display:none;width:100%;max-width:460px;text-align:center;padding:10px;border-radius:14px;border:1px dashed rgba(232,200,119,.5)}
+.manual.on{display:block}
+.manual .row{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.manual .row button{padding:8px 14px;border-radius:20px;background:#16205a;border:1.5px solid rgba(121,160,255,.5);font-weight:700;font-size:15px}
+.next{display:none;width:100%;max-width:460px;padding:14px;border-radius:40px;font-weight:800;font-size:19px;color:#1a1200;background:linear-gradient(180deg,#ffe7a3,#e2b54f)}
+.next.on{display:block;animation:up .4s both}
+.conn{position:fixed;top:calc(var(--sat) + 10px);left:10px;display:flex;align-items:center;gap:5px;font:700 11px "Courier Prime";color:var(--mute);z-index:5;direction:ltr}
+.eggc{position:fixed;top:calc(var(--sat) + 10px);right:10px;font-size:12px;color:var(--mute);z-index:5}
+.mute{position:fixed;bottom:calc(var(--sab) + 10px);left:10px;width:36px;height:36px;border-radius:50%;background:rgba(10,16,50,.8);border:1px solid rgba(143,155,208,.4);display:flex;align-items:center;justify-content:center;z-index:6}
+.mute svg{width:18px;height:18px;fill:#c9d2ff}
+/* popups */
+.pop{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,18,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pop.off{display:none}
+.card{width:100%;max-width:380px;padding:22px 18px 18px;border-radius:22px;text-align:center;background:linear-gradient(180deg,#1d2a70,#0c1440);border:2px solid var(--gold);box-shadow:0 0 40px rgba(232,200,119,.35);animation:popin .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.card .kick{font:700 12px "Courier Prime";letter-spacing:4px;color:var(--gold)}
+.card h4{margin:6px 0 4px;font:900 28px/1.15 "Frank Ruhl Libre";color:#fff}
+.card p{margin:6px 0 0;font-size:18px;color:#e3e8ff}
+.card .btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.card.dare{border-color:var(--jess);box-shadow:0 0 40px rgba(255,79,139,.35)}
+.card.dare .kick{color:var(--jess)}
+.card.egg{border-color:var(--gold2)}
+.card .art{height:86px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.moon{width:70px;height:70px;border-radius:50%;box-shadow:-16px 6px 0 0 #fff2c4;transform:translateX(10px);filter:drop-shadow(0 0 14px rgba(255,242,196,.7))}
+.plane{font:900 20px "Courier Prime";color:var(--gold2);direction:ltr}
+.donut{position:fixed;top:-60px;width:42px;height:42px;border-radius:50%;z-index:25;pointer-events:none;background:radial-gradient(circle,transparent 26%,#ff8fb8 28%,#ff6fa3 52%,#d9944a 54%,#c27a33 70%,transparent 72%);animation:fall linear forwards}
+.donut::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 65% 25%,#7ee0ff 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#ffe76a 0 2px,transparent 3px),radial-gradient(circle at 35% 70%,#a6ff8a 0 2px,transparent 3px)}
+.conf{position:fixed;top:-20px;width:8px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.flyplane{position:fixed;top:30%;left:-260px;z-index:26;pointer-events:none;display:flex;align-items:center;gap:8px;animation:fly 3.2s linear forwards;direction:ltr}
+.flyplane svg{width:70px;height:40px}
+.flyplane span{font:700 16px "Courier Prime";color:var(--gold2);background:rgba(5,8,28,.85);border:1px solid var(--gold);padding:3px 10px;border-radius:8px}
+@keyframes fly{to{transform:translateX(calc(100vw + 300px)) translateY(-60px)}}
+.vhs{position:fixed;inset:0;z-index:24;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px);mix-blend-mode:screen;animation:vhs 1.6s steps(8) forwards}
+@keyframes vhs{0%{filter:hue-rotate(0)}100%{opacity:0}}
+/* end */
+#end{text-align:center;gap:10px}
+#end .kick{margin-top:14px;font:700 12px "Courier Prime";letter-spacing:4px;color:var(--gold)}
+#end .big{font:900 40px/1.1 "Frank Ruhl Libre";color:var(--gold2);text-shadow:0 0 22px rgba(255,210,110,.6);max-width:360px}
+#end .final{display:flex;gap:18px;align-items:center;justify-content:center;margin:6px 0}
+#end .final .p{display:flex;flex-direction:column;align-items:center;gap:4px}
+#end .final .seg{font-size:56px}
+#end .final .p.j .seg{color:var(--jess)}#end .final .p.y .seg{color:var(--yuv)}
+#end .sub{font-size:17px;color:#d6dcff;max-width:340px}
+.prize{width:100%;max-width:400px;padding:14px;border-radius:16px;border:2px solid rgba(232,200,119,.55);background:linear-gradient(180deg,#2a2412,#15120a)}
+.prize .l{font:700 12px "Courier Prime";letter-spacing:3px;color:var(--gold)}
+.prize .p{font:900 24px "Frank Ruhl Libre";color:#fff;margin-top:4px}
+.prize .n{font-size:14px;color:#cdbf98;margin-top:2px}
+.decide{width:100%;max-width:400px;text-align:center}
+.decide .dq{font:900 22px "Frank Ruhl Libre";color:#fff;margin:6px 0 8px}
+.dopts{display:flex;flex-direction:column;gap:8px}
+.dopts button{padding:12px 14px;border-radius:30px;font-weight:800;font-size:17px;background:linear-gradient(180deg,#16205a,#0c1440);border:2px solid rgba(121,160,255,.45)}
+.dopts button.on{border-color:var(--gold2);background:linear-gradient(180deg,#3a3420,#1d1a0e)}
+.decide textarea{width:100%;margin-top:8px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(143,155,208,.5);background:#0c1440;color:#fff;resize:none;direction:rtl}
+.decide textarea:focus{outline:none;border-color:var(--gold)}
+.decide #dSign{margin-top:12px;width:100%}
+.dres{font-size:18px;color:var(--gold2);margin-top:8px;min-height:24px}
+.dres b{color:#fff}
+.rem-note{font-size:15px;color:var(--gold2);min-height:22px}
+.dot.wait{min-height:0}
+.codebox,.codein{direction:ltr;unicode-bidi:isolate}
+.who2{display:flex;gap:26px;justify-content:center;margin:10px 0 4px}
+.who2 .p{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;opacity:.35;transition:opacity .4s,transform .4s}
+.who2 .p.in{opacity:1;transform:scale(1.08)}
+.who2 .p.in .av{box-shadow:0 0 0 4px rgba(70,211,154,.9),0 0 26px rgba(70,211,154,.6)}
+.who2 .p small{font-size:13px;font-weight:700;color:var(--mute)}
+.who2 .p.in small{color:var(--ok)}
+.sofar{width:100%;max-width:340px;padding:12px 14px;border-radius:16px;background:#05081c;border:2px solid rgba(232,200,119,.4)}
+.sofar .n{display:flex;align-items:center;justify-content:center;gap:16px;font:700 44px/1 "Courier Prime"}
+.sofar .n .j{color:var(--jess);text-shadow:0 0 12px currentColor}.sofar .n .y{color:var(--yuv);text-shadow:0 0 12px currentColor}
+.sofar .n i{font:700 14px "Assistant";color:var(--mute)}
+.sofar p{margin:8px 0 0;font-size:14px;color:#cdd4ff}
+.count{font:900 96px/1 "Frank Ruhl Libre";color:var(--gold2);text-shadow:0 0 30px rgba(255,210,110,.8);animation:popin .4s both}
+</style>
+</head>
+<body>
+<div id="stage"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="conn" id="conn"><span class="dot" id="cdot"></span><span id="ctext">OFFLINE</span></div>
+<div class="eggc" id="eggc"></div>
+<button class="mute" id="mute" aria-label="צליל"><svg viewBox="0 0 24 24" id="muteic"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8a5 5 0 0 1 0 8" stroke="#c9d2ff" stroke-width="2" fill="none"/></svg></button>
+
+<section class="screen" id="who">
+ <div class="brand led">YUVAL AIR · PART 2 · LIVE</div>
+ <div class="logo"><div class="ring"></div><h1>טריוויג׳ס</h1></div>
+ <div class="vsline"><span class="j">ג׳ס</span><span class="x">נגד</span><span class="y">יובל</span></div>
+ <p>חלק ב׳. עשר שאלות אחרונות, ואז הסוף שהבטחנו.</p>
+ <div class="who-row">
+  <button class="who-btn j" id="isJ"><span class="av j">ג׳</span>אני ג׳ס</button>
+  <button class="who-btn y" id="isY"><span class="av y">י</span>אני יובל</button>
+ </div>
+</section>
+
+<section class="screen off" id="room">
+ <div class="brand led">STUDIO · LIVE</div>
+ <h2 id="roomTitle"></h2>
+ <div class="sofar"><div class="n"><span class="j" id="baseJ"></span><i>נגד</i><span class="y" id="baseY"></span></div>
+  <p>ממשיכים מאיפה שעצרנו. המשחק ספר שלוש תשובות לא נכון, אז תיקנו.</p></div>
+ <div class="who2"><div class="p" id="inJ"><span class="av j">ג׳</span>ג׳ס<small>עוד לא פה</small></div><div class="p" id="inY"><span class="av y">י</span>יובל<small>עוד לא פה</small></div></div>
+ <div id="noKey" hidden>
+  <div class="fine">הלינק נפתח בלי הקוד שלו. אפשר לכתוב אותו כאן:</div>
+  <input class="codein" id="codein" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+ </div>
+ <div class="status" id="rstatus"></div>
+ <button class="gold-btn" id="startGo"></button>
+ <button class="link" id="offline" hidden>להתחיל בלי לחכות</button>
+ <button class="link" id="newGame" hidden>להתחיל את חלק ב׳ מחדש</button>
+ <button class="link" id="swap">לא <span id="swapName"></span>? להחליף צד</button>
+</section>
+
+<section class="screen off" id="game">
+ <div class="board" id="board">
+  <div class="side j"><span class="av j sm">ג׳</span><span class="nm">ג׳ס</span><span class="seg" id="sj">0</span></div>
+  <div class="qnum"><b id="qn">01</b><span id="qof">OF 20</span></div>
+  <div class="side y"><span class="av y sm">י</span><span class="nm">יובל</span><span class="seg" id="sy">0</span></div>
+ </div>
+ <div class="about" id="about"></div>
+ <div class="qbox"><div class="q" id="q"></div></div>
+ <div class="timer off" id="timer"><i id="tfill"></i><b id="tnum">20</b></div>
+ <div class="hint" id="hint"></div>
+ <div class="answers" id="answers"></div>
+ <div class="wait" id="pwait"></div>
+ <div class="manual" id="manual"><div id="manualT"></div><div class="row" id="manualRow"></div></div>
+ <div class="res" id="res"><h3 id="rh"></h3><div class="why" id="rw"></div><div class="ev" id="re"></div></div>
+ <button class="next" id="next">לשאלה הבאה</button>
+</section>
+
+<section class="screen off" id="end">
+ <div class="kick led">FINAL SCORE</div>
+ <div class="big" id="endBig"></div>
+ <div class="final">
+  <div class="p j"><span class="av j">ג׳</span><span class="seg" id="ej">0</span></div>
+  <div class="fine">נגד</div>
+  <div class="p y"><span class="av y">י</span><span class="seg" id="ey">0</span></div>
+ </div>
+ <div class="sub" id="endSub"></div>
+ <div class="prize"><div class="l led">GRAND PRIZE</div><div class="p" id="prize"></div><div class="n" id="prizeN"></div></div>
+ <div class="decide" id="decide">
+  <div id="dWait" class="dres"></div>
+  <div id="dForm" hidden>
+   <div class="dq">איפה נפגשים לראשונה?</div>
+   <div class="dopts" id="dPlace"></div>
+   <div id="dHow" hidden><div class="dq" id="dHowQ"></div><div class="dopts" id="dHowOpts"></div>
+    <textarea id="dText" rows="2" maxlength="500" placeholder="או במילים שלך (לא חובה)"></textarea></div>
+   <button class="gold-btn" id="dSign" hidden>חותמים על זה</button>
+  </div>
+  <div class="dres" id="dRes"></div>
+ </div>
+ <div class="rem-note" id="remNote"></div>
+ <button class="gold-btn" id="rematch">סיבוב בונוס: עוד 10 שאלות</button>
+ <button class="link" id="newGame2" hidden></button>
+</section>
+
+<div class="pop off" id="pop"><div class="card" id="card"></div></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+/* ---------- saving: same private sheet, Yuval only ---------- */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwpac5Sm7c9q7q6Rvu8dLHtVKTLeF95hqXlO-YGqVuKa4G5XVPpPsoqflNnrwuzp1Zi/exec';
+const LS={get(k,d){try{const v=localStorage.getItem('ya_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ya_'+k,JSON.stringify(v))}catch(e){}}};
+const u=new URL(location.href);
+const TEST=u.searchParams.get('test')==='1';            // rehearsal: own room, own memory, nothing is written to the sheet
+const KP=TEST?'t2t_':'t2_';
+const SID=(()=>{let s=null;try{s=sessionStorage.getItem('ya_vsid')}catch(e){}if(!s){s=(TEST?'TEST-':'')+'tv-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);try{sessionStorage.setItem('ya_vsid',s)}catch(e){}}return s})();
+const DEVICE=(()=>{const m=/iPhone|iPad|Android|Mac|Windows/.exec(navigator.userAgent);return (m?m[0]:'other')+' '+screen.width+'x'+screen.height})();
+let queue=LS.get(KP+'queue',[]),busy=false;
+function track(ev,value,details){
+ const det=Object.assign({who:ME,room:st.room||'',r:st.r},details||{},TEST?{test:true}:{});
+ if(st.room)det.sync={r:st.r,q:st.q,a:st.a,d:st.d,s:nextS()};
+ save();
+ if(!TEST)queue.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),ts:Date.now(),ev,screen:'trivia-duel',value:value==null?'':String(value).slice(0,1500),details:det,sid:SID,device:DEVICE,test:TEST});
+ LS.set(KP+'queue',queue);flush();if(st.room)pushSync();
+}
+/* the counter follows the clock, so a refresh or a second device never falls behind the server */
+function nextS(){st.s=Math.max(st.s+1,Math.floor(Date.now()/100)-17e9);return st.s}
+function bump(){nextS();save();pushSync()}
+const withTimeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+/* fast lane: the live state goes straight to the room, never waits behind the log */
+let syncBusy=false,syncAgain=false;
+async function pushSync(){if(!st.room)return;if(syncBusy){syncAgain=true;return}syncBusy=true;
+ const body=JSON.stringify({ev:'tv_sync',details:{who:ME,room:st.room,create:true,sync:{r:st.r,q:st.q,a:st.a,d:st.d,s:st.s}},test:TEST});
+ try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,signal:withTimeout(9000)})}catch(e){syncAgain=true;await new Promise(r=>setTimeout(r,700))}
+ syncBusy=false;if(syncAgain){syncAgain=false;pushSync()}}
+async function flush(){if(busy||!queue.length)return;busy=true;try{while(queue.length){await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(queue[0]),keepalive:true});queue.shift();LS.set(KP+'queue',queue)}}catch(e){}finally{busy=false}}
+setInterval(flush,5000);addEventListener('online',flush);
+
+/* ---------- sound ---------- */
+let ac=null,muted=LS.get('tvmute',false);
+document.addEventListener('pointerdown',()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}else if(ac.state==='suspended')ac.resume()},{passive:true});
+const tone=(f,d,t,v,w)=>{if(!ac||muted)return;const c=ac,s=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.1,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d+.05)};
+const S={
+ sting(){[392,523,659].forEach((f,i)=>tone(f,.5,'triangle',.08,i*.08))},
+ pick(){tone(660,.12,'triangle',.09)},
+ lock(){tone(880,.08,'square',.05);tone(1320,.12,'triangle',.06,.06)},
+ ping(){tone(1046,.15,'sine',.06)},
+ drum(){for(let i=0;i<8;i++)tone(110+i*16,.09,'sawtooth',.035,i*.1)},
+ win(){[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.09,i*.11))},
+ lose(){[330,262].forEach((f,i)=>tone(f,.4,'sawtooth',.06,i*.18))},
+ buzz(){tone(140,.5,'square',.06);tone(146,.5,'square',.05)},
+ fanfare(){[392,523,659,784,659,784,1047].forEach((f,i)=>tone(f,.4,'triangle',.08,i*.13))},
+ egg(){[784,988,1175,1568].forEach((f,i)=>tone(f,.25,'sine',.08,i*.07))},
+ clap(){if(!ac||muted)return;for(let i=0;i<26;i++){const c=ac,s=c.currentTime+i*.045+Math.random()*.03,b=c.createBuffer(1,800,c.sampleRate),d=b.getChannelData(0);for(let k=0;k<800;k++)d[k]=(Math.random()*2-1)*(1-k/800);const n=c.createBufferSource(),g=c.createGain();n.buffer=b;g.gain.value=.12;n.connect(g).connect(c.destination);n.start(s)}}
+};
+function setMuteIcon(){$('muteic').innerHTML=muted?'<path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" stroke="#c9d2ff" stroke-width="2"/>':'<path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8a5 5 0 0 1 0 8" stroke="#c9d2ff" stroke-width="2" fill="none"/>'}
+$('mute').onclick=()=>{muted=!muted;LS.set('tvmute',muted);setMuteIcon()};setMuteIcon();
+
+/* ---------- people ---------- */
+const NAME={j:'ג׳ס',y:'יובל'};
+const G=(w,f,m)=>w==='j'?f:m;               // feminine form for her, masculine for him
+const other=w=>w==='j'?'y':'j';
+const LET=['א','ב','ג','ד'];
+
+/* ---------- questions ----------
+   about: whose question it is. c: the right answer if we know it (-1 = live, only she or he knows).
+   QJ: about Jess. The 13 with c were each read in her own public posts (checked 13.12). The live ones have no answer anywhere: she taps the truth.
+   QY: about Yuval, each fact with its source in QUESTIONS-YUVAL.md (job folder, not public). */
+const K=(q,a,c,w,e,x)=>Object.assign({q,a,c,w,e},x||{});
+const L=(q,a,x)=>Object.assign({q,a,c:-1},x||{});
+/* part 2: questions 39 to 60 were never played. Five and five here, five and five more in the bonus round. */
+const QJS=[[
+ L('מה ג׳ס עושה כשמשהו מציק לה?',['מדברת על זה מיד','קודם נרגעת, אחר כך מדברת','כותבת הודעה ארוכה','הולכת להתאמן']),
+ L('ג׳ס בטיול: איך היא מתכננת?',['הכל בטבלה, עד הדקה','רק את הלינה, השאר זורם','זורמת לגמרי','מחליטה בשדה התעופה']),
+ L('מה ג׳ס הכי אוהבת לצלם?',['שקיעות','אנשים ברחוב','אוכל','נוף מלמעלה']),
+ L('איזו מתנה הכי עושה לג׳ס את היום?',['משהו שעשו במיוחד בשבילה','חוויה ביחד','פרחים','אוכל טוב']),
+ L('המשפט הראשון של ג׳ס כשניפגש?',['«סוף סוף»','«הבאת דונאטס?»','«רגע, אתה אמיתי?»','קודם חיבוק, אחר כך מדברים'],{egg:'donuts'})
+],[
+ L('הדבר הראשון שג׳ס עושה בבוקר?',['מסתכלת בטלפון','קפה','מקלחת','לוחצת סנוז שלוש פעמים']),
+ L('במה ג׳ס הכי תחרותית?',['משחקי קופסה','ספורט','טריוויה. כמו עכשיו','היא לא תחרותית בכלל']),
+ L('מה ג׳ס לא תאכל גם בשביל מיליון?',['כבד','סושי','משהו חריף מאוד','כל דבר עם כוסברה']),
+ L('החטיף של ג׳ס באמצע הלילה?',['משהו מתוק','משהו מלוח','פירות','היא לא אוכלת בלילה']),
+ L('ערב חופשי לגמרי. מה ג׳ס בוחרת?',['סרט על הספה','בר עם מוזיקה טובה','אימון','לישון מוקדם'])
+]];
+const QYS=[[
+ L('מה יובל עושה כשמשהו מציק לו?',['מדבר על זה מיד','קודם נרגע, אחר כך מדבר','כותב הודעה ארוכה','הולך להתאמן']),
+ K('מה שוטר יפני שאל את יובל בחקירה?',['«אתה אוהב את יפן או אוהב את יפן מאוד?»','«למה הוואן כל כך גדול?»','«אתה מכיר את מריו?»','«אתה נינג׳ה?»'],0,'התשובה הנכונה, למקרה שתצטרכי: מאוד.','מהסרטון שלו על יפן'),
+ L('ממה יובל הכי מתגעגע בארץ?',['חומוס אמיתי','הים של תל אביב','מזג האוויר','עברית ברחוב']),
+ L('איך נראה יום חופש מושלם של יובל?',['אימון, ים ואוכל טוב','טיול בלי שום תוכנית','לישון עד מאוחר, סוף סוף','מה זה יום חופש?']),
+ L('מה ההרגל הכי מוזר של יובל בבוקר?',['לקום לפני כולם, בכיף','אימון לפני שהעיניים נפתחו','לבדוק אם ג׳ס עוד ערה','משהו הרבה יותר מוזר. הוא יספר עכשיו'])
+],[
+ K('מה הלם התרבות של יובל באמריקה?',['אף אחד לא הולך ברגל','הטיפים','גודל המנות','אין שווארמה'],0,'«אין רגליים, יש צמיגים»','מהוולוג שלו באמריקה'),
+ L('במה יובל הכי תחרותי?',['משחקי קופסה','ספורט','טריוויה. כמו עכשיו','הוא לא תחרותי בכלל']),
+ L('מה יובל לא יאכל גם בשביל מיליון?',['כבד','סושי','משהו חריף מאוד','כל דבר עם כוסברה']),
+ K('איפה יובל חגג יום הולדת השנה?',['בגרנדה, ספרד','בבאלי','בטוקיו','בתל אביב'],0,'בגרנדה, עם כל החברים.','מקרוסלת הסיכום שלו'),
+ K('שאלת הסיום: איך כותבים את שם המשפחה של יובל?',['סתת','סטט','סתט','סטאט'],0,'סמך, תו, תו. מי שכתבה סטט, עושה 10 שכיבות סמיכה.','יובל סתת')
+]];
+const BASE={j:10,y:12};                        // where the first night stopped, by the answers each of them really tapped
+const ROUNDS=2;
+function per(r){return 5}
+function tot(r){return per(r)*2}
+function qAt(r,i){const about=i%2===0?'j':'y',n=Math.floor(i/2),arr=(about==='j'?QJS:QYS)[Math.min(r,ROUNDS-1)];return Object.assign({about,ix:n+r*10+30},arr[n])}
+
+/* ---------- dares: the guesser who got it wrong does it on the call, right now ---------- */
+const DARES=[
+ {j:'10 שכיבות סמיכה, עכשיו, עם ספירה בקול',y:'10 שכיבות סמיכה, עכשיו, עם ספירה בקול'},
+ {j:'לשיר שורה משיר שיובל בוחר',y:'לשיר שורה משיר שג׳ס בוחרת'},
+ {j:'חיקוי של יובל, 10 שניות',y:'חיקוי של ג׳ס, 10 שניות'},
+ {j:'מחמאה חדשה ליובל. כזאת שעוד לא אמרת',y:'מחמאה חדשה לג׳ס. כזאת שעוד לא אמרת'},
+ {j:'סיפור מביך קצר. אמיתי',y:'סיפור מביך קצר. אמיתי'},
+ {j:'מבטא מזויף עד השאלה הבאה. יובל בוחר איזה',y:'מבטא מזויף עד השאלה הבאה. ג׳ס בוחרת איזה'},
+ {y:'ניסיון עמידת ידיים, עכשיו. ג׳ס סופרת',only:'y',hs:1},
+ {j:'הודעת קברניט לנוסעים: מזג האוויר בחדר שלך',y:'הודעת קברניט לנוסעים: מזג האוויר בסיאטל, עכשיו'},
+ {j:'בדיחה אחת. יובל לא צחק? עוד אחת',y:'בדיחה אחת. ג׳ס לא צחקה? עוד אחת'},
+ {j:'להגיד «דונאטס» בשלושה מבטאים שונים',y:'להגיד «דונאטס» בשלושה מבטאים שונים'},
+ {j:'ריקוד של 10 שניות, בלי מוזיקה',y:'ריקוד של 10 שניות, בלי מוזיקה'},
+ {j:'לשיר «יובל» כמו באופרה',y:'לשיר «ג׳ס» כמו באופרה'},
+ {j:'לתאר את היום שלך כמו שדרנית כדורגל',y:'לתאר את היום שלך כמו שדר כדורגל'},
+ {j:'15 שניות של צחוק מזויף, עד שהוא נהיה אמיתי',y:'15 שניות של צחוק מזויף, עד שהוא נהיה אמיתי'},
+ {j:'להמציא דונאט חדש: שם, טעם, ציפוי',y:'להמציא דונאט חדש: שם, טעם, ציפוי'},
+ {j:'להקריא את ההודעה האחרונה ששלחת ליובל, בקול דרמטי',y:'להקריא את ההודעה האחרונה ששלחת לג׳ס, בקול דרמטי'},
+ {j:'להגיש את השאלה הבאה בקול של מנחת שעשועון',y:'להגיש את השאלה הבאה בקול של מנחה שעשועון'},
+ {j:'10 סקוואטים, ספירה לאחור בעברית',y:'10 סקוואטים, ספירה לאחור באנגלית'},
+ {j:'להמציא עכשיו את הג׳ינגל של Yuval Air, ולשיר',y:'להמציא עכשיו את הג׳ינגל של Yuval Air, ולשיר'},
+ {j:'ביקורת מסעדות במישלן על מה שאכלת היום',y:'ביקורת מסעדות במישלן על מה שאכלת היום'},
+ {j:'לנחות עם המטוס בקול, כולל רעשי מנוע',y:'להמריא עם המטוס בקול, כולל רעשי מנוע'},
+ {j:'30 שניות של שאלות מהירות: יובל שואל, את עונה בלי לחשוב',y:'30 שניות של שאלות מהירות: ג׳ס שואלת, אתה עונה בלי לחשוב'},
+ {j:'לבחור ליובל חטיף אמריקאי שהוא חייב לטעום מחר',y:'להבטיח לג׳ס חטיף אמריקאי במזוודה. היא בוחרת איזה'},
+ {j:'20 שניות פלאנק, ויובל מספר בדיחה באמצע',y:'20 שניות פלאנק, וג׳ס מספרת בדיחה באמצע'},
+ {j:'להגיד משהו נחמד על עצמך. בלי לצחוק',y:'להגיד משהו נחמד על עצמך. בלי לצחוק'},
+ {j:'לחקות דיילת שמסבירה על חגורות בטיחות',y:'לחקות דייל שמסביר על חגורות בטיחות'}
+];
+function seeded(n,seed){const a=[...Array(n).keys()];let x=seed;for(let k=a.length-1;k>0;k--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+const DARE_PLAN={j:[3,14,25,8,11,17,16,24,10,6],y:[6,3,18,8,11,17,16,24,10,14]};
+function dareFor(r,i){const g=other(qAt(r,i).about),L2=DARE_PLAN[g].filter(k=>!DARES[k].only||DARES[k].only===g);return L2[(Math.floor(i/2)+r*5)%L2.length]}
+
+/* ---------- state ---------- */
+let ME=LS.get(KP+'who',null);
+const ROOM_OK=/^[A-Z2-9]{5}$/;
+let KEY=(u.searchParams.get('r')||LS.get(KP+'key','')||'').toUpperCase();if(!ROOM_OK.test(KEY))KEY='';
+if(KEY)LS.set(KP+'key',KEY);
+const fresh=()=>({room:null,r:0,q:0,a:{},d:{},s:0,offline:false,eggs:{},t:Date.now()});
+let st=LS.get(KP+'st',null);
+if(!st||(st.room&&KEY&&st.room!==KEY))st=fresh();              // no time limit: stop tonight, go on next week
+const save=()=>LS.set(KP+'st',st);
+let P=null,lastOk=0,lastFetchTry=0,manualTruth={};
+const EGGS_TOTAL=11;
+
+/* ---------- screens ---------- */
+function show(id){['who','room','game','end'].forEach(x=>$(x).classList.toggle('off',x!==id))}
+function pad(n){return (n<10?'0':'')+n}
+
+/* who */
+function pickWho(w){ME=w;LS.set(KP+'who',w);S.sting();track('tv_who',NAME[w]);track('tv_open',NAME[w],{first:true});goRoom()}
+$('isJ').onclick=()=>pickWho('j');$('isY').onclick=()=>pickWho('y');
+$('swap').onclick=()=>{ME=null;LS.set(KP+'who',null);show('who')};
+function newGame(){if(!confirm('להתחיל את חלק ב׳ מחדש?'))return;const rm=st.room;st=fresh();st.noAdopt=true;st.room=rm;here=false;manualTruth={};manualGuess={};P=null;nextS();save();goRoom()}
+$('newGame').onclick=newGame;
+
+/* lobby: one link for both, the room comes with the link. Nobody reads a code out loud. */
+let here=false,hereAt=0,counting=false,looked=false;
+const started=()=>Object.keys(st.a).length>0||st.q>0||st.r>0;
+function goRoom(){
+ show('room');$('swapName').textContent=NAME[ME];$('baseJ').textContent=BASE.j;$('baseY').textContent=BASE.y;
+ $('roomTitle').textContent=G(ME,'היי ג׳ס. ממשיכים?','היי יובל. ממשיכים?');
+ $('noKey').hidden=!!KEY;$('startGo').hidden=!KEY;$('newGame').hidden=!started();$('offline').hidden=true;counting=false;
+ if(KEY&&!st.room){st.room=KEY;save()}
+ if(!looked)setTimeout(()=>{looked=true;roomStatus()},6000);
+ roomStatus();poll();
+}
+$('codein').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,5);if(ROOM_OK.test(e.target.value)){KEY=e.target.value;LS.set(KP+'key',KEY);goRoom()}};
+function inRoom(w){if(w===ME)return here;return !!(P&&P.ok&&P[w]&&P.t-P[w].at<40000)}
+function roomStatus(){
+ if($('room').classList.contains('off'))return;
+ const o=other(ME);
+ for(const [w,id] of [['j','inJ'],['y','inY']]){const on=inRoom(w);$(id).classList.toggle('in',on);$(id).querySelector('small').textContent=on?'בחדר':'עוד לא פה'}
+ if(counting)return;
+ $('startGo').disabled=here||!looked;$('startGo').textContent=here?'מחכים...':'אני פה';
+ if(!KEY){$('rstatus').textContent='';return}
+ if(!here){$('rstatus').innerHTML=inRoom(o)?`<span class="dot on"></span>${NAME[o]} כבר ${G(o,'מחכה','מחכה')} לך`:'';return}
+ if(inRoom(o)){countdown();return}
+ $('rstatus').innerHTML=P&&P.ok?`<span class="dot wait"></span>מחכים ש${NAME[o]} ${G(o,'תיכנס','ייכנס')} מאותו לינק`:'<span class="dot wait"></span>מתחבר לאולפן...';
+ $('offline').hidden=Date.now()-hereAt<45000;
+}
+$('startGo').onclick=()=>{if(here||!KEY||!looked)return;here=true;hereAt=Date.now();st.room=KEY;st.offline=false;save();S.lock();track('tv_join','חלק ב׳');roomStatus();poll()};
+setInterval(()=>{if(here&&!$('room').classList.contains('off')&&document.visibilityState==='visible')bump()},12000);   // «I am here» heartbeat
+function enter(){S.sting();show('game');render();nightOwl()}
+function countdown(){if(counting)return;counting=true;bump();$('startGo').hidden=true;$('offline').hidden=true;let n=3;const t=()=>{if(n===0){$('rstatus').innerHTML='';enter();return}$('rstatus').innerHTML=`<span class="count">${n}</span>`;S.ping();n--;setTimeout(t,900)};t()}
+$('offline').onclick=()=>enter();
+
+/* ---------- live sync: poll every 2 s ---------- */
+let polling=false,nextPoll=0;
+async function poll(){
+ if(!st.room||polling||document.visibilityState==='hidden')return;
+ polling=true;
+ try{
+  const r=await fetch(ENDPOINT+'?room='+encodeURIComponent(st.room)+'&t='+Date.now(),{cache:'no-store',signal:withTimeout(9000)});
+  const j=await r.json();P=j;looked=true;
+  if(j&&j.ok){lastOk=Date.now();const me=j[ME];
+   if(me&&!here&&!st.noAdopt&&!started()&&Object.keys(me.a).length){st.r=me.r;st.q=me.q;st.a=me.a;st.d=me.d;st.s=me.s;save();$('newGame').hidden=false}
+   if(here&&(!me||me.s<st.s)&&!syncBusy)pushSync()}
+  else if(here&&!syncBusy)pushSync();
+ }catch(e){}
+ polling=false;conn();roomStatus();onSync();
+}
+setInterval(()=>{if(Date.now()>=nextPoll){const waiting=$('game').classList.contains('off')||(st.a[st.q]!=null&&!revealed(st.q));nextPoll=Date.now()+(waiting?700:1400);poll()}},350);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll()});
+function online(){return !!st.room&&Date.now()-lastOk<12000}
+function conn(){const on=online();$('cdot').className='dot'+(on?' on':st.room?' wait':'');$('ctext').textContent=on?'LIVE':st.room?'CONNECTING':'OFFLINE'}
+function partner(){const o=other(ME);if(!P||!P.ok||!P[o])return null;const x=P[o];return x.r===st.r?x:null}
+
+/* ---------- scoring ---------- */
+function truthOf(r,i){
+ const qq=qAt(r,i),subj=qq.about;
+ if(r===st.r){
+  if(subj===ME&&st.a[i]!=null)return st.a[i];
+  const p=partner();if(subj!==ME&&p&&p.a&&p.a[i]!=null)return p.a[i];
+  if(manualTruth[i]!=null)return manualTruth[i];
+ }
+ if(r===st.r&&subj!==ME&&online()&&partner()&&Date.now()-answeredAt<25000)return null;   // the truth comes from the one it is about
+ return qq.c>=0?qq.c:null;
+}
+function guessOf(i){const qq=qAt(st.r,i),g=other(qq.about);if(g===ME)return st.a[i];const p=partner();return p&&p.a&&p.a[i]!=null?p.a[i]:(manualGuess[i]!=null?manualGuess[i]:null)}
+let manualGuess={};
+function revealed(i){const t=truthOf(st.r,i),g=guessOf(i);return t!=null&&g!=null&&(st.a[i]!=null)}
+function scores(){const s=raw();if(st.r===0){s.j+=BASE.j;s.y+=BASE.y}return s}
+function raw(){const s={j:0,y:0};for(let i=0;i<tot(st.r);i++){if(!revealed(i))continue;const qq=qAt(st.r,i),g=other(qq.about);if(guessOf(i)===truthOf(st.r,i))s[g]++}return s}
+function streakOf(w,upto){let n=0;for(let i=upto;i>=0;i--){const qq=qAt(st.r,i);if(other(qq.about)!==w)continue;if(!revealed(i))break;if(guessOf(i)===truthOf(st.r,i))n++;else break}return n}
+
+/* ---------- render a question ---------- */
+let shownReveal=-1;
+function render(){
+ if(st.q>=tot(st.r)){finish();return}
+ const i=st.q,qq=qAt(st.r,i),subj=qq.about,amSubj=subj===ME;
+ $('qn').textContent=pad(i+1);$('qof').textContent='OF '+tot(st.r);
+ const sc=scores();$('sj').textContent=sc.j;$('sy').textContent=sc.y;
+ $('about').className='about '+subj;$('about').innerHTML=`<span class="av ${subj} sm">${subj==='j'?'ג׳':'י'}</span>שאלה על <b>${NAME[subj]}</b>`;
+ $('q').textContent=qq.q;
+ const g=other(subj);
+ $('hint').innerHTML=amSubj
+  ?(qq.c>=0?G(ME,'זאת התשובה הנכונה עלייך. <b>תלחצי עליה</b> כדי לנעול, או על אחרת אם משהו השתנה.','זאת התשובה הנכונה עליך. <b>תלחץ עליה</b> כדי לנעול, או על אחרת אם משהו השתנה.'):G(ME,'רק את יודעת. <b>תלחצי על האמת.</b> יובל לא רואה.','רק אתה יודע. <b>תלחץ על האמת.</b> ג׳ס לא רואה.'))
+  :G(ME,`מה יובל יענה? <b>תנחשי.</b>`,`מה ג׳ס תענה? <b>תנחש.</b>`);
+ const A=$('answers');A.innerHTML='';
+ qq.a.forEach((t,k)=>{const b=document.createElement('button');b.className='ans';b.dataset.k=k;b.innerHTML='<span class="k"></span><span class="v"></span><span class="tags"></span>';b.querySelector('.k').textContent=LET[k];b.querySelector('.v').textContent=t;
+  if(amSubj&&qq.c===k){b.classList.add('known');addTag(b,'truth','נכון')}
+  b.onclick=()=>choose(k);A.appendChild(b)});
+ $('res').classList.remove('on');$('next').classList.remove('on');$('manual').classList.remove('on');
+ shownReveal=-1;waitedFrom=0;
+ if(st.a[i]!=null){if(!answeredAt)answeredAt=Date.now();markMine();stopTimer()}else startTimer();
+ update();
+}
+function addTag(b,cls,txt){const t=document.createElement('span');t.className='tag '+cls;t.textContent=txt;b.querySelector('.tags').appendChild(t)}
+function markMine(){const i=st.q,btns=[...$('answers').children];btns.forEach((b,j)=>{b.disabled=true;if(j===st.a[i])b.classList.add('mine');else b.classList.add('dim')});if(st.a[i]===9)$('hint').innerHTML='<b>נגמר הזמן.</b>'}
+let answeredAt=0,waitedFrom=0,tEnd=0,tIv=null,lastSec=99;
+const TIME=30;
+function stopTimer(){clearInterval(tIv);tIv=null;$('timer').classList.add('off');$('timer').classList.remove('low')}
+function startTimer(){stopTimer();tEnd=Date.now()+TIME*1000;lastSec=99;$('timer').classList.remove('off');tickTimer();tIv=setInterval(tickTimer,100)}
+function tickTimer(){
+ const i=st.q;if(st.a[i]!=null){stopTimer();return}
+ if(popOpen){tEnd+=100;return}                                            // the clock waits while a card is open
+ const rem=Math.max(0,(tEnd-Date.now())/1000),sec=Math.ceil(rem);
+ $('tfill').style.width=(rem/TIME*100)+'%';$('tnum').textContent=sec;
+ $('timer').classList.toggle('low',rem<=5);
+ if(sec!==lastSec){lastSec=sec;if(sec<=5&&sec>0)tone(1400,.05,'square',.04)}
+ if(rem>0)return;
+ const qq=qAt(st.r,i);
+ if(qq.about!==ME){stopTimer();S.buzz();choose(9)}                       // the guesser ran out of time
+ else if(qq.c>=0){stopTimer();choose(qq.c)}                               // known answer locks itself
+ else{$('hint').innerHTML=`<b>הזמן נגמר. ${G(ME,'תבחרי','תבחר')} עכשיו, ${G(other(ME),'היא מחכה','הוא מחכה')}!</b>`}
+}
+function choose(k){
+ const i=st.q;if(st.a[i]!=null)return;
+ const qq=qAt(st.r,i),amSubj=qq.about===ME;
+ st.a[i]=k;st.q=i;answeredAt=Date.now();save();stopTimer();if(k!==9)S.lock();markMine();
+ track('tv_answer',`${i+1}. ${qq.q} | ${NAME[ME]}${amSubj?' (על עצמ'+G(ME,'ה','ו')+')':' (ניחוש)'}: ${k===9?'(נגמר הזמן)':qq.a[k]}`,{q:i+1,ix:qq.ix,about:qq.about,pick:k,self:amSubj,known:qq.c});
+ update();
+}
+/* called after every poll and every local change */
+function onSync(){if(!$('game').classList.contains('off')){update();follow()}if(!$('end').classList.contains('off'))endSync()}
+function update(){
+ const i=st.q;if(i>=tot(st.r))return;
+ const qq=qAt(st.r,i),subj=qq.about,o=other(ME),p=partner(),pa=p&&p.a?p.a[i]:null;
+ const sc=scores();$('sj').textContent=sc.j;$('sy').textContent=sc.y;
+ // partner status line
+ let w='';
+ if(st.offline||!st.room)w='';
+ else if(!online())w='<span class="dot wait"></span>אין חיבור כרגע. ממשיכים, זה יתעדכן';
+ else if(pa!=null&&st.a[i]==null)w=`<span class="dot on"></span>${NAME[o]} ${G(o,'נעלה תשובה','נעל תשובה')}. תורך`;
+ else if(pa==null)w=`<span class="dot wait"></span>${NAME[o]} ${G(o,'עוד חושבת...','עוד חושב...')}`;
+ $('pwait').innerHTML=w;
+ if(st.a[i]==null){return}
+ // my answer is in. can we reveal?
+ if(revealed(i)){if(shownReveal!==i)reveal(i);return}
+ // fallback when the other phone is not reachable
+ if(!waitedFrom)waitedFrom=Date.now();
+ const stuck=st.offline||!st.room||(!online()&&Date.now()-waitedFrom>6000)||(Date.now()-waitedFrom>25000);
+ if(stuck)manualAsk(i);
+}
+function manualAsk(i){
+ const qq=qAt(st.r,i),amSubj=qq.about===ME,o=other(ME),row=$('manualRow');
+ if($('manual').classList.contains('on'))return;
+ row.innerHTML='';
+ if(amSubj){$('manualT').textContent=G(o,'מה ג׳ס ענתה? תשאל אותה בשיחה:','מה יובל ענה? תשאלי אותו בשיחה:')}
+ else{$('manualT').textContent=G(o,'ג׳ס לא מחוברת. מה היא אמרה בשיחה?','יובל לא מחובר. מה הוא אמר בשיחה?')}
+ qq.a.forEach((t,k)=>{const b=document.createElement('button');b.textContent=LET[k]+'. '+t;b.onclick=()=>{if(amSubj)manualGuess[i]=k;else manualTruth[i]=k;$('manual').classList.remove('on');S.pick();update()};row.appendChild(b)});
+ if(amSubj){const b=document.createElement('button');b.textContent=G(o,'לא הספיקה','לא הספיק');b.onclick=()=>{manualGuess[i]=9;$('manual').classList.remove('on');S.pick();update()};row.appendChild(b)}
+ if(!amSubj&&qq.c>=0){manualTruth[i]=qq.c;update();return}
+ $('manual').classList.add('on');
+}
+$('pwait').addEventListener('click',()=>{const i=st.q;if(st.a[i]!=null&&!revealed(i)){waitedFrom=1;manualAsk(i)}});
+
+/* ---------- reveal ---------- */
+function reveal(i){
+ shownReveal=i;revealAt=Date.now();
+ const qq=qAt(st.r,i),subj=qq.about,g=other(subj),t=truthOf(st.r,i),gs=guessOf(i),ok=t===gs;
+ const btns=[...$('answers').children];
+ btns.forEach((b,k)=>{b.disabled=true;b.classList.remove('dim','known','mine');b.querySelector('.tags').innerHTML='';
+  if(k===t){b.classList.add('right');addTag(b,'truth','נכון')}
+  else if(k===gs){b.classList.add('wrong')}else b.classList.add('dim');
+  if(k===gs)addTag(b,g,NAME[g]);
+  if(k===t)addTag(b,subj,NAME[subj]);
+ });
+ $('manual').classList.remove('on');$('pwait').innerHTML='';$('hint').innerHTML='';
+ $('rh').className=ok?'ok':'bad';
+ stopTimer();
+ $('rh').innerHTML=ok?`${NAME[g]} ${G(g,'צדקה','צדק')}! <bdi>+1</bdi>`:gs===9?`${NAME[g]} ${G(g,'לא הספיקה','לא הספיק')}!`:`${NAME[g]} ${G(g,'טעתה','טעה')}!`;
+ const known=qq.c>=0&&t===qq.c;
+ $('rw').textContent=known?(qq.w||''):(qq.c>=0?`${NAME[subj]} ${G(subj,'אומרת','אומר')} שזה השתנה. רשמנו.`:`${NAME[subj]} ${G(subj,'ענתה','ענה')}: ${qq.a[t]}`);
+ $('re').textContent=known?(qq.e||''):'';
+ $('res').classList.add('on');
+ const sc=scores();$('sj').textContent=sc.j;$('sy').textContent=sc.y;
+ (ok?S.win:S.buzz)();
+ if(g===ME&&!st.logged)st.logged={};
+ // the guesser logs the reveal once
+ if(g===ME){const key=st.r+'_'+i;st.rv=st.rv||{};if(!st.rv[key]){st.rv[key]=1;save();track('tv_answer',`${i+1}. תוצאה: ${NAME[g]} ${ok?'צדק/ה':'טעה/תה'} (${gs===9?'נגמר הזמן':qq.a[gs]} / נכון: ${qq.a[t]})`,{q:i+1,ix:qq.ix,about:subj,ok,result:true})}}
+ $('next').textContent=i===tot(st.r)-1?'לתוצאות':'לשאלה הבאה';
+ const after=()=>{$('next').classList.add('on');$('next').scrollIntoView({behavior:'smooth',block:'end'})};
+ eggsAfterReveal(i,ok,qq);
+ if(!ok)setTimeout(()=>{if(st.q===i&&!$('game').classList.contains('off'))dare(i)},900);
+ after();
+}
+function goNext(){st.q=st.q+1;bump();if(st.q>=tot(st.r))finish();else render()}
+$('next').onclick=()=>{S.pick();goNext()};
+/* one pressed next: the other one moves too, unless a dare is being done right now */
+function follow(){const p=partner();if(!p||p.q<=st.q||st.q>=tot(st.r)||shownReveal!==st.q||popMine)return;if(Date.now()-revealAt<2200)return;while(popOpen)closePop();goNext()}
+let popMine=false,revealAt=0;
+
+/* ---------- dare ---------- */
+function dare(i){
+ const qq=qAt(st.r,i),g=other(qq.about),k=dareFor(st.r,i),d=DARES[k],txt=d[g]||d.y;
+ const mine=g===ME,done=()=>mine?st.d[i]!=null:(partner()&&partner().d&&partner().d[i]!=null);
+ popup(()=>{
+  popMine=mine;const c=document.createElement('div');c.className='card dare';
+  c.innerHTML=`<div class="kick led">DARE · ${pad(i+1)}</div><h4></h4><p></p><div class="btns"></div>`;
+  c.querySelector('h4').textContent=mine?G(ME,'משימה בשבילך','משימה בשבילך'):`משימה ל${NAME[g]}`;
+  c.querySelector('p').textContent=txt+'.';
+  const btns=c.querySelector('.btns');
+  if(mine){const b=document.createElement('button');b.className='gold-btn';b.textContent=G(ME,'עשיתי','עשיתי');b.onclick=()=>{st.d[i]=k;save();S.clap();track('tv_dare',`${NAME[ME]}: ${txt}`,{q:i+1,dare:k});closePop();if(d.hs)egg('handstand')};btns.appendChild(b)}
+  else{const s=document.createElement('div');s.className='status';s.id='dareSt';s.innerHTML=`<span class="dot wait"></span>${NAME[g]} ${G(g,'עושה את זה עכשיו?','עושה את זה עכשיו?')}`;btns.appendChild(s);
+   const b=document.createElement('button');b.className='gold-btn';b.textContent=G(g,'ראיתי, היא עשתה','ראיתי, הוא עשה');b.onclick=()=>{S.clap();closePop()};btns.appendChild(b);
+   const iv=setInterval(()=>{if(!document.body.contains(s)){clearInterval(iv);return}if(done()){s.innerHTML=`<span class="dot on"></span>${NAME[g]} ${G(g,'סימנה שעשתה','סימן שעשה')}`;clearInterval(iv)}},800)}
+  S.ping();return c;
+ });
+}
+
+/* ---------- popups (one at a time) ---------- */
+const popQ=[];let popOpen=false;
+function popup(make){popQ.push(make);if(!popOpen)nextPop()}
+function nextPop(){popMine=false;const m=popQ.shift();if(!m){popOpen=false;$('pop').classList.add('off');return}popOpen=true;const c=m();$('pop').innerHTML='';$('pop').appendChild(c);$('pop').classList.remove('off')}
+function closePop(){nextPop()}
+$('pop').addEventListener('click',e=>{if(e.target.id==='pop'&&popOpen){const card=$('pop').firstChild;if(card&&card.classList.contains('egg'))closePop()}});
+
+/* ---------- easter eggs ---------- */
+const EGG={
+ streak:{k:'THREE IN A ROW',t:w=>`שלוש ברצף ל${NAME[w]}`,p:w=>G(w,'קוראת מחשבות. מחפשים מאיפה היא יודעת.','קורא מחשבות. מחפשים מאיפה הוא יודע.'),fx:'confetti'},
+ donuts:{k:'DONUT RAIN',t:()=>'גשם דונאטס',p:()=>'כך או כך, יהיו דונאטס.',fx:'donuts'},
+ tie:{k:'TIE',t:()=>'תיקו!',p:()=>'האולפן רותח. אף אחד לא מוותר.',fx:'confetti'},
+ y2017:{k:'REWIND · 2017',t:()=>'2017. פילדלפיה.',p:()=>'כן, הקברניט גלל עד לשם. לא, הוא לא עשה לייק בטעות. הפעם.',fx:'vhs'},
+ owl:{k:'NIGHT OWL',t:()=>'ינשופי לילה',p:()=>'',fx:'moon'},
+ brains:{k:'SYNC',t:()=>'סנכרון מוחות',p:()=>'נעלתם באותה שנייה. 10,864 ק״מ, ועדיין.',fx:'confetti'},
+ ya1312:{k:'YA 1312',t:()=>'שאלה 13. טיסה 1312.',p:()=>'הטיסה של ג׳ס בדרך. מושב 1A עדיין שמור.',fx:'plane'},
+ midnight:{k:'00:00',t:()=>'חצות בישראל',p:()=>'14:00 בסיאטל. הטריוויה לא הופכת לדלעת.',fx:'moon'},
+ mayday:{k:'MAYDAY',t:()=>'חמש טעויות ברצף',p:()=>'במקרה של ירידה בלחץ הידע, מסכות דונאטס ישתחררו מעליכם.',fx:'donuts'},
+ studio:{k:'QUIET ON SET',t:()=>'המנחה מבקש שקט באולפן',p:()=>'מחיאות כפיים לשני המתמודדים.',fx:'clap'},
+ handstand:{k:'TOWER',t:()=>'עמידת ידיים אושרה',p:()=>'מגדל הפיקוח מאשר. הלוח הפוך לכבודו.',fx:'flip'},
+ rematch:{k:'ROUND 2',t:()=>'סיבוב בונוס',p:()=>'סיבוב בונוס. 10 שאלות חדשות, מתחילים מאפס.',fx:'confetti'},
+ perfect:{k:'PERFECT',t:w=>`5 מתוך 5 ל${NAME[w]}`,p:w=>G(w,'היא מכירה אותו יותר טוב מהאינסטגרם שלו.','הוא מכיר אותה יותר טוב מהאינסטגרם שלה.'),fx:'confetti'},
+ _:{}
+};
+function eggKey(id){return st.r+':'+id}
+function egg(id,w){
+ st.eggs=st.eggs||{};const key=eggKey(id);if(st.eggs[key])return;st.eggs[key]=Date.now();save();
+ const e=EGG[id];track('tv_egg',e.k,{egg:id});eggCount();
+ popup(()=>{const c=document.createElement('div');c.className='card egg';
+  let art='';if(e.fx==='moon')art='<div class="art"><div class="moon"></div></div>';
+  c.innerHTML=`${art}<div class="kick led">EASTER EGG · ${e.k}</div><h4></h4><p></p><div class="btns"><button class="gold-btn">איזה כיף</button></div>`;
+  c.querySelector('h4').textContent=e.t(w);c.querySelector('p').textContent=id==='owl'?owlLine():e.p(w);
+  c.querySelector('button').onclick=closePop;
+  S.egg();fx(e.fx);return c});
+}
+function eggCount(){const n=Object.keys(st.eggs||{}).filter(k=>k.indexOf(st.r+':')===0).length;$('eggc').textContent=n?`הפתעות: ${n}/${EGGS_TOTAL}`:''}
+function fx(kind){
+ if(kind==='confetti')confetti();
+ else if(kind==='donuts')donutRain();
+ else if(kind==='vhs'){const v=document.createElement('div');v.className='vhs';document.body.appendChild(v);setTimeout(()=>v.remove(),1700);confetti()}
+ else if(kind==='plane')flyPlane();
+ else if(kind==='clap'){S.clap();confetti()}
+ else if(kind==='flip'){$('board').classList.remove('flip');void $('board').offsetWidth;$('board').classList.add('flip');confetti()}
+ else if(kind==='moon')confetti(30);
+}
+function israelHM(){const s=new Date().toLocaleString('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hour12:false});return s}
+function seattleHM(){return new Date().toLocaleString('en-GB',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',hour12:false})}
+function owlLine(){return `השעה ${israelHM()} בישראל ו${seattleHM()} בסיאטל. שוב ערים, שוב ביחד. זה כבר הרגל.`}
+function nightOwl(){eggCount();const h=Number(israelHM().slice(0,2));if(h>=23||h<5)setTimeout(()=>egg('owl'),700)}
+let lastMin=israelHM();setInterval(()=>{const n=israelHM();if(n.startsWith('00:00')&&!lastMin.startsWith('00:00')&&!$('game').classList.contains('off'))egg('midnight');lastMin=n},15000);
+function eggsAfterReveal(i,ok,qq){
+ const g=other(qq.about);
+ if(qq.egg)egg(qq.egg);
+  if(ok&&streakOf(g,i)>=3)egg('streak',g);
+ // tie, only once the game is going
+ const sc=scores();if(st.r===0&&sc.j===sc.y)egg('tie');
+ // five wrong in a row, both players together
+ let wr=0;for(let k=i;k>=0;k--){if(!revealed(k))break;if(guessOf(k)!==truthOf(st.r,k))wr++;else break}if(wr>=5)egg('mayday');
+ // locked in the same couple of seconds
+ const p=partner();if(p&&P&&P[ME]&&p.a&&p.a[i]!=null&&P[ME].a&&P[ME].a[i]!=null&&p.q===i&&P[ME].q===i&&Math.abs(p.at-P[ME].at)<2500)egg('brains');
+}
+let boardTaps=0,boardT=0;$('board').addEventListener('click',()=>{const n=Date.now();boardTaps=n-boardT<700?boardTaps+1:1;boardT=n;if(boardTaps>=5){boardTaps=0;egg('studio')}});
+
+function confetti(n){const cs=['#ffdf8a','#e8c877','#ff4f8b','#79a0ff','#46d39a','#fff'];for(let k=0;k<(n||70);k++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[k%cs.length];d.style.animationDuration=(2.2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5200)}}
+function donutRain(){for(let k=0;k<26;k++){const d=document.createElement('div');d.className='donut';d.style.left=(Math.random()*92)+'vw';d.style.animationDuration=(2.4+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+function flyPlane(){const f=document.createElement('div');f.className='flyplane';f.innerHTML='<svg viewBox="0 0 70 40"><path d="M2 22 L60 18 Q70 20 60 23 L2 26Z" fill="#e8c877"/><path d="M26 21 L40 4 L46 4 L38 21Z M26 24 L40 38 L46 38 L38 24Z M4 22 L10 12 L14 12 L12 22Z" fill="#ffdf8a"/></svg><span>YA 1312</span>';document.body.appendChild(f);setTimeout(()=>f.remove(),3400);confetti(30)}
+
+/* ---------- end ---------- */
+function finish(){
+ show('end');S.fanfare();confetti();
+ const sc=scores();$('ej').textContent=sc.j;$('ey').textContent=sc.y;
+ let big,sub,prize,pn;
+ if(sc.j>sc.y){big='ג׳ס מכירה את יובל יותר טוב';prize='ג׳ס מחליטה איפה נפגשים לראשונה';pn='בארץ, או כבר באמריקה. ואיך זה קורה.'}
+ else if(sc.y>sc.j){big='יובל מכיר את ג׳ס יותר טוב';prize='יובל מחליט איפה נפגשים לראשונה';pn='בארץ, או כבר באמריקה. ואיך זה קורה.'}
+ else{big='תיקו. מכירים אחד את השנייה באותה מידה';prize='מחליטים ביחד איפה נפגשים לראשונה';pn='תיקו: מי שחותם ראשון, קובע.'}
+ const rw=raw();sub=`בעשר השאלות האחרונות: ג׳ס ניחשה נכון ${rw.j} מתוך ${per(st.r)}, ויובל ${rw.y} מתוך ${per(st.r)}.`;
+ $('rematch').hidden=st.r>=ROUNDS-1;$('decide').hidden=false;
+ $('endBig').textContent=big;$('endSub').textContent=sub;$('prize').textContent=prize;$('prizeN').textContent=pn;
+ const key='done_'+st.r;st.fin=st.fin||{};
+ if(!st.fin[key]){st.fin[key]=1;save();
+  const live=[];for(let i=0;i<tot(st.r);i++){const qq=qAt(st.r,i);if(qq.about==='j'&&qq.c<0&&truthOf(st.r,i)!=null)live.push(qq.q+' '+qq.a[truthOf(st.r,i)])}
+  track('tv_done',`ג׳ס ${sc.j} : ${sc.y} יובל (חלק ב׳, סיבוב ${st.r+1})`,{j:sc.j,y:sc.y,live:ME==='j'?live.join(' | '):''});
+  if(rw.j===per(st.r))egg('perfect','j');else if(rw.y===per(st.r))egg('perfect','y');
+ }
+ setupDecision(sc);
+ endSync();
+}
+function endSync(){decisionSync();const o=other(ME);if(P&&P.ok&&P[o]&&P[o].r>st.r){$('remNote').textContent=`${NAME[o]} ${G(o,'כבר','כבר')} בסיבוב הבונוס`;$('rematch').textContent='להצטרף לסיבוב הבונוס'}else $('remNote').textContent=''}
+/* ---------- the prize: where we meet first ---------- */
+const PLACE=['בארץ, כשיובל נוחת','באמריקה, עוד לפני'];
+const HOW=[['ג׳ס אוספת את יובל מהשדה','דייט ראשון על הים','ארוחה, ואז הפרק הראשון של ברייקינג בד','טיול עם מצלמת פילם'],['ג׳ס טסה לסיאטל, ויובל אוסף אותה מהשדה','בינתיים רק חולמים על זה']];
+let dPick={p:null,h:null};
+function winnerOf(sc){return sc.j>sc.y?'j':sc.y>sc.j?'y':'both'}
+function setupDecision(sc){
+ const w=winnerOf(sc);dPick={p:null,h:null};$('dRes').textContent='';$('dText').value='';$('dHow').hidden=true;$('dSign').hidden=true;
+ const mine=st.d[90]!=null;
+ if(mine){showDecision(ME,st.d[90],st.d[91],true);$('dForm').hidden=true;$('dWait').textContent='';return}
+ if(w===ME||w==='both'){$('dForm').hidden=false;$('dWait').textContent='';
+  $('dPlace').innerHTML='';PLACE.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{dPick.p=k;dPick.h=null;[...$('dPlace').children].forEach((x,j)=>x.classList.toggle('on',j===k));S.pick();
+   $('dHowQ').textContent=k===0?'ואיך נראה המפגש הראשון?':'ואיך גורמים לזה לקרות?';$('dHowOpts').innerHTML='';
+   HOW[k].forEach((h,m)=>{const c=document.createElement('button');c.textContent=h;c.onclick=()=>{dPick.h=m;[...$('dHowOpts').children].forEach((x,j)=>x.classList.toggle('on',j===m));S.pick();$('dSign').hidden=false};$('dHowOpts').appendChild(c)});
+   $('dHow').hidden=false;$('dSign').hidden=false};$('dPlace').appendChild(b)});
+ }else{$('dForm').hidden=true;$('dWait').innerHTML=`<span class="dot wait" style="display:inline-block"></span> ${NAME[w]} ${G(w,'מחליטה עכשיו...','מחליט עכשיו...')}`}
+}
+$('dSign').onclick=()=>{
+ if(dPick.p==null)return;const txt=$('dText').value.trim();if(dPick.h==null&&!txt){$('dText').focus();return}
+ st.d[90]=dPick.p;st.d[91]=dPick.h==null?9:dPick.h;save();S.fanfare();confetti();
+ track('tv_decision',`${NAME[ME]} ${G(ME,'החליטה','החליט')}: נפגשים ${PLACE[dPick.p]} | איך: ${dPick.h==null?'(במילים)':HOW[dPick.p][dPick.h]}${txt?' | במילים: '+txt:''}`,{place:dPick.p,how:dPick.h,text:txt});
+ $('dForm').hidden=true;showDecision(ME,dPick.p,st.d[91],true,txt);
+};
+function showDecision(w,p,h,mine,txt){
+ const howTxt=h===9||h==null?(mine?(txt||''):`ו${G(w,'היא','הוא')} ${G(w,'כתבה','כתב')} תוכנית משלה. ${G(w,'שתקריא','שיקריא')} לך עכשיו`):HOW[p][h];
+ $('dRes').innerHTML=`<b>${mine?G(ME,'החלטת','החלטת'):NAME[w]+' '+G(w,'החליטה','החליט')}:</b> נפגשים ${PLACE[p]}.<br>${howTxt}`;
+}
+function decisionSync(){
+ if(st.d[90]!=null)return;const o=other(ME),p=partner();
+ if(p&&p.d&&p.d[90]!=null&&!$('end').classList.contains('off')){$('dForm').hidden=true;$('dWait').textContent='';
+  if(!st.seenDec){st.seenDec={}}const key=st.r;if(!st.seenDec[key]){st.seenDec[key]=1;save();S.fanfare();confetti()}
+  showDecision(o,p.d[90],p.d[91],false)}
+}
+$('rematch').onclick=()=>{const o=other(ME),pr=P&&P.ok&&P[o]?P[o].r:0;st.r=Math.max(st.r+1,pr);st.q=0;st.a={};st.d={};manualTruth={};manualGuess={};save();track('tv_rematch','סיבוב '+(st.r+1));show('game');render();egg('rematch')};
+
+/* ---------- start ---------- */
+if(ME)track('tv_open',NAME[ME],{first:!LS.get(KP+'seen',false)});LS.set(KP+'seen',true);
+window.TV={queue:()=>queue,flush,st:()=>st,P:()=>P,scores,poll,qAt};
+if(!ME)show('who');
+else if(started()&&st.room){here=true;if(st.q>=tot(st.r))finish();else{show('game');render()}poll()}
+else goRoom();
+conn();
+})();
+</script>
+</body>
+</html>
