@@ -88,3 +88,5 @@ body.cine .bar{height:15vh}
 .sayt i{display:block;font-style:normal;font-size:13px;font-weight:800;color:var(--am);margin-bottom:2px}.sayt span span{opacity:0}.sayt span span.s{opacity:1}#hud{filter:drop-shadow(0 1px 3px #0009)}
 .row b{color:#fff;font-size:18px}
 .title b{text-shadow:none}
+#ticket>*{flex:none}#ticket{justify-content:flex-start}#ticket>:first-child{margin-top:auto}#ticket>:last-child{margin-bottom:auto}
+@media (max-height:780px){#ticket{gap:8px;padding-top:calc(54px + var(--sat));padding-bottom:calc(14px + var(--sab))}.pass .bc{height:28px;margin:11px 18px 12px}.pass .rt{padding-top:10px;font-size:38px}.pass dl{gap:7px 8px;padding-bottom:11px}.pass .hd{padding:9px 18px}.sayt{min-height:0}#ticket .sayt{display:flex;align-items:center;gap:10px;text-align:right}.sayt img{width:54px;margin:0}#ticket .cta{min-height:50px}}
